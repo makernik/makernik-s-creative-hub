@@ -1,8 +1,83 @@
 import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
 
+/**
+ * The site's colours are the brand's full-colour CSS variables (src/styles/makernik/colors.css and the
+ * shadcn semantic variables in src/index.css that map onto them). This wraps a variable so Tailwind
+ * opacity modifiers still work (border-foreground/15 -> color-mix with the variable).
+ */
+const cv =
+  (variable: string) =>
+  ({ opacityValue }: { opacityValue?: string }) =>
+    opacityValue === undefined
+      ? `var(${variable})`
+      : `color-mix(in srgb, var(${variable}) calc(${opacityValue} * 100%), transparent)`;
+
+/** Every brand colour token as a utility: bg-makernik-surface-raised, text-makernik-copper-text, ... */
+const makernikColors = Object.fromEntries(
+  [
+    "ink-navy",
+    "copper",
+    "warm-ivory",
+    "graphite",
+    "copper-text",
+    "copper-light",
+    "copper-tint",
+    "surface-bg",
+    "surface-raised",
+    "surface-band",
+    "surface-band-strong",
+    "surface-hairline",
+    "surface-border-control",
+    "surface-border-disabled",
+    "text-primary",
+    "text-secondary",
+    "text-tertiary",
+    "text-on-navy",
+    "button-primary-fill",
+    "button-primary-label",
+    "button-primary-hover",
+    "button-primary-pressed",
+    "button-primary-disabled-fill",
+    "button-primary-disabled-label",
+    "button-secondary-border",
+    "button-secondary-label",
+    "button-secondary-hover",
+    "button-secondary-pressed",
+    "button-secondary-disabled-border",
+    "button-secondary-disabled-label",
+    "link-text",
+    "link-underline",
+    "link-hover-text",
+    "link-hover-underline",
+    "link-pressed",
+    "focus-ring",
+    "status-error",
+    "status-success",
+    "status-warning",
+    "status-info",
+    "maze-field",
+    "maze-grid-line",
+    "maze-wall",
+    "maze-start-exit",
+    "maze-play-ink",
+    "maze-error",
+    "maze-solved",
+  ].map((slug) => [slug, cv(`--makernik-${slug}`)]),
+);
+
+/** Spacing scale tokens (src/styles/makernik/spacing.css): p-mk-3, gap-mk-4, ... */
+const makernikSpacing = Object.fromEntries(
+  [1, 2, 3, 4, 5, 6, 7].map((step) => [`mk-${step}`, `var(--makernik-space-${step})`]),
+);
+
+/** Section rhythm: 64 on mobile (space-7), 2x64 from md. Used as py-section md:py-section-lg. */
+const makernikSections = {
+  section: "var(--makernik-space-7)",
+  "section-lg": "calc(var(--makernik-space-7) * 2)",
+};
+
 export default {
-  darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
@@ -15,64 +90,84 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
-        body: ["Inter", "sans-serif"],
+        sans: ["var(--makernik-font-text)"],
+        display: ["var(--makernik-font-display)"],
+        body: ["var(--makernik-font-text)"],
+        mono: ["var(--makernik-font-mono)"],
+        annotation: ["var(--makernik-font-annotation)"],
       },
+      // The brand type system loads weights 400 and 500 only (type-scale.json). Heavier utilities
+      // resolve to 500 so the browser never fakes a bold.
+      fontWeight: {
+        semibold: "500",
+        bold: "500",
+      },
+      spacing: { ...makernikSpacing, ...makernikSections },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        makernik: makernikColors,
+        border: cv("--border"),
+        input: cv("--input"),
+        ring: cv("--ring"),
+        background: cv("--background"),
+        foreground: cv("--foreground"),
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: cv("--primary"),
+          foreground: cv("--primary-foreground"),
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: cv("--secondary"),
+          foreground: cv("--secondary-foreground"),
         },
         destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
+          DEFAULT: cv("--destructive"),
+          foreground: cv("--destructive-foreground"),
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
+          DEFAULT: cv("--muted"),
+          foreground: cv("--muted-foreground"),
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: cv("--accent"),
+          foreground: cv("--accent-foreground"),
         },
         popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
+          DEFAULT: cv("--popover"),
+          foreground: cv("--popover-foreground"),
         },
         card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
+          DEFAULT: cv("--card"),
+          foreground: cv("--card-foreground"),
         },
         sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
+          DEFAULT: cv("--sidebar-background"),
+          foreground: cv("--sidebar-foreground"),
+          primary: cv("--sidebar-primary"),
+          "primary-foreground": cv("--sidebar-primary-foreground"),
+          accent: cv("--sidebar-accent"),
+          "accent-foreground": cv("--sidebar-accent-foreground"),
+          border: cv("--sidebar-border"),
+          ring: cv("--sidebar-ring"),
         },
       },
+      // One radius everywhere (--makernik-radius, 2px). rounded-full stays for circles.
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        DEFAULT: "var(--makernik-radius)",
+        sm: "var(--makernik-radius)",
+        md: "var(--makernik-radius)",
+        lg: "var(--makernik-radius)",
+        xl: "var(--makernik-radius)",
+        "2xl": "var(--makernik-radius)",
+        "3xl": "var(--makernik-radius)",
       },
+      // No shadows in the brand system.
       boxShadow: {
-        sm: "var(--shadow-sm)",
-        md: "var(--shadow-md)",
-        lg: "var(--shadow-lg)",
-        accent: "var(--shadow-accent)",
+        DEFAULT: "none",
+        sm: "none",
+        md: "none",
+        lg: "none",
+        xl: "none",
+        "2xl": "none",
+        inner: "none",
       },
       keyframes: {
         "accordion-down": {

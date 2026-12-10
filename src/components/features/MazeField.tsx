@@ -67,6 +67,17 @@ function generate(seed: number): Maze {
   return { walls, visitOrder };
 }
 
+/** Brand colour tokens (src/styles/makernik/colors.css), read at draw time so the canvas follows the CSS. */
+function mazeColors() {
+  const style = getComputedStyle(document.documentElement);
+  const read = (name: string) => style.getPropertyValue(name).trim();
+  return {
+    grid: read("--makernik-maze-grid-line"),
+    wall: read("--makernik-maze-wall"),
+    startExit: read("--makernik-maze-start-exit"),
+  };
+}
+
 function draw(ctx: CanvasRenderingContext2D, width: number, height: number, maze: Maze, revealedCount: number) {
   const pad = 16;
   const cell = Math.min((width - pad * 2) / COLS, (height - pad * 2) / ROWS);
@@ -80,7 +91,9 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, maze
   ctx.lineCap = "square";
   ctx.lineJoin = "miter";
 
-  ctx.strokeStyle = "hsla(30, 10%, 12%, 0.16)";
+  const colors = mazeColors();
+
+  ctx.strokeStyle = colors.grid;
   ctx.lineWidth = Math.max(1, cell * 0.045);
   ctx.beginPath();
   for (let y = 0; y <= ROWS; y += 1) {
@@ -93,7 +106,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, maze
   }
   ctx.stroke();
 
-  ctx.strokeStyle = "hsl(30, 10%, 14%)";
+  ctx.strokeStyle = colors.wall;
   ctx.lineWidth = Math.max(2, cell * 0.12);
   ctx.beginPath();
   for (let y = 0; y < ROWS; y += 1) {
@@ -122,7 +135,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, maze
   ctx.stroke();
 
   if (revealed.has(0)) {
-    ctx.fillStyle = "hsl(18, 70%, 36%)";
+    ctx.fillStyle = colors.startExit;
     ctx.beginPath();
     ctx.arc(ox + cell * 0.5, oy + cell * 0.5, Math.max(3, cell * 0.16), 0, Math.PI * 2);
     ctx.fill();
@@ -130,7 +143,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, maze
 
   const last = COLS * ROWS - 1;
   if (revealed.has(last)) {
-    ctx.strokeStyle = "hsl(18, 70%, 36%)";
+    ctx.strokeStyle = colors.startExit;
     ctx.lineWidth = Math.max(2, cell * 0.08);
     const inset = cell * 0.24;
     ctx.strokeRect(ox + (COLS - 1) * cell + inset, oy + (ROWS - 1) * cell + inset, cell - inset * 2, cell - inset * 2);

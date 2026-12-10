@@ -2,105 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Warm workshop sheet. All colors MUST be HSL.
-   Copper is deepened so it holds text and buttons at 4.5:1.
-*/
+/* makernik brand v1.1.1 (makernik/brand). Light theme only.
+   Brand tokens (--makernik-*) live in src/styles/makernik/ (vendored, verbatim) and are imported in
+   src/main.tsx. The shadcn semantic variables below map onto them. Values are full colours, not HSL
+   components: tailwind.config.ts wraps them so opacity modifiers (border-foreground/15) still work. */
 
 @layer base {
   :root {
-    /* Warm cream background */
-    --background: 40 30% 96%;
-    --foreground: 30 10% 12%;
+    --background: var(--makernik-surface-bg);
+    --foreground: var(--makernik-text-primary);
 
-    /* Cards with subtle warmth */
-    --card: 40 25% 98%;
-    --card-foreground: 30 10% 12%;
+    --card: var(--makernik-surface-raised);
+    --card-foreground: var(--makernik-text-primary);
 
-    --popover: 40 25% 98%;
-    --popover-foreground: 30 10% 12%;
+    --popover: var(--makernik-surface-raised);
+    --popover-foreground: var(--makernik-text-primary);
 
-    /* Charcoal primary */
-    --primary: 30 10% 15%;
-    --primary-foreground: 40 30% 96%;
+    --primary: var(--makernik-button-primary-fill);
+    --primary-foreground: var(--makernik-button-primary-label);
 
-    /* Warm stone secondary */
-    --secondary: 35 15% 90%;
-    --secondary-foreground: 30 10% 20%;
+    --secondary: var(--makernik-surface-band);
+    --secondary-foreground: var(--makernik-text-primary);
 
-    /* Muted warm tones, dark enough for body text on cream */
-    --muted: 35 12% 88%;
-    --muted-foreground: 30 10% 32%;
+    --muted: var(--makernik-surface-band);
+    --muted-foreground: var(--makernik-text-secondary);
 
-    /* Copper spot ink, dark enough for text and buttons */
-    --accent: 18 70% 36%;
-    --accent-foreground: 40 30% 96%;
+    /* copper-text: links and small copper text (5.01:1 on ivory). Flat copper stays --makernik-copper. */
+    --accent: var(--makernik-copper-text);
+    --accent-foreground: var(--makernik-warm-ivory);
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: var(--makernik-status-error);
+    --destructive-foreground: var(--makernik-warm-ivory);
 
-    --border: 35 20% 88%;
-    --input: 35 20% 88%;
-    --ring: 18 70% 32%;
+    --border: var(--makernik-surface-hairline);
+    --input: var(--makernik-surface-border-control);
+    --ring: var(--makernik-focus-ring);
 
-    --radius: 0.375rem;
+    --radius: var(--makernik-radius);
 
-    /* Typography */
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --font-display: var(--makernik-font-display);
+    --font-body: var(--makernik-font-text);
+    --font-mono: var(--makernik-font-mono);
+    --font-annotation: var(--makernik-font-annotation);
 
-    /* Shadows with warmth */
-    --shadow-sm: 0 1px 2px hsl(30 10% 12% / 0.04);
-    --shadow-md: 0 4px 12px hsl(30 10% 12% / 0.06);
-    --shadow-lg: 0 12px 32px hsl(30 10% 12% / 0.08);
-    --shadow-accent: 0 8px 24px hsl(18 75% 55% / 0.2);
-
-    --sidebar-background: 40 25% 97%;
-    --sidebar-foreground: 30 10% 25%;
-    --sidebar-primary: 30 10% 15%;
-    --sidebar-primary-foreground: 40 30% 96%;
-    --sidebar-accent: 35 15% 92%;
-    --sidebar-accent-foreground: 30 10% 15%;
-    --sidebar-border: 35 20% 88%;
-    --sidebar-ring: 18 70% 32%;
-  }
-
-  .dark {
-    --background: 30 12% 8%;
-    --foreground: 40 20% 92%;
-
-    --card: 30 10% 12%;
-    --card-foreground: 40 20% 92%;
-
-    --popover: 30 10% 12%;
-    --popover-foreground: 40 20% 92%;
-
-    --primary: 40 20% 92%;
-    --primary-foreground: 30 12% 8%;
-
-    --secondary: 30 8% 18%;
-    --secondary-foreground: 40 20% 90%;
-
-    --muted: 30 8% 20%;
-    --muted-foreground: 35 10% 55%;
-
-    --accent: 18 75% 55%;
-    --accent-foreground: 40 30% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 30 8% 20%;
-    --input: 30 8% 20%;
-    --ring: 18 75% 55%;
-
-    --sidebar-background: 30 10% 10%;
-    --sidebar-foreground: 40 15% 90%;
-    --sidebar-primary: 18 75% 55%;
-    --sidebar-primary-foreground: 40 30% 98%;
-    --sidebar-accent: 30 8% 16%;
-    --sidebar-accent-foreground: 40 15% 90%;
-    --sidebar-border: 30 8% 18%;
-    --sidebar-ring: 18 75% 55%;
+    --sidebar-background: var(--makernik-surface-raised);
+    --sidebar-foreground: var(--makernik-text-primary);
+    --sidebar-primary: var(--makernik-button-primary-fill);
+    --sidebar-primary-foreground: var(--makernik-button-primary-label);
+    --sidebar-accent: var(--makernik-surface-band);
+    --sidebar-accent-foreground: var(--makernik-text-primary);
+    --sidebar-border: var(--makernik-surface-hairline);
+    --sidebar-ring: var(--makernik-focus-ring);
   }
 }
 
@@ -112,52 +64,160 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
-    scrollbar-color: hsl(30 10% 32%) hsl(40 30% 94%);
+    scrollbar-color: var(--makernik-graphite) var(--makernik-surface-bg);
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: var(--font-body);
+    font: var(--makernik-type-body);
+    letter-spacing: var(--makernik-type-body-tracking);
   }
 
   ::selection {
-    background: hsl(18 70% 36% / 0.22);
-    color: hsl(30 10% 12%);
+    background: var(--makernik-copper-tint);
+    color: var(--makernik-text-primary);
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    @apply font-semibold tracking-tight;
+    font-weight: 500;
+  }
+
+  h1 {
+    font: var(--makernik-type-h1);
+    letter-spacing: var(--makernik-type-h1-tracking);
+  }
+
+  h2 {
+    font: var(--makernik-type-h2);
+    letter-spacing: var(--makernik-type-h2-tracking);
+  }
+
+  h3, h4, h5, h6 {
+    font: var(--makernik-type-h3);
+    letter-spacing: var(--makernik-type-h3-tracking);
   }
 }
 
 @layer utilities {
+  /* Type scale tokens (tokens/type-scale.css) as utilities. */
+  .type-display {
+    font: var(--makernik-type-display);
+    letter-spacing: var(--makernik-type-display-tracking);
+  }
+
+  .type-h1 {
+    font: var(--makernik-type-h1);
+    letter-spacing: var(--makernik-type-h1-tracking);
+  }
+
+  .type-h2 {
+    font: var(--makernik-type-h2);
+    letter-spacing: var(--makernik-type-h2-tracking);
+  }
+
+  .type-h3 {
+    font: var(--makernik-type-h3);
+    letter-spacing: var(--makernik-type-h3-tracking);
+  }
+
+  .type-body-lg {
+    font: var(--makernik-type-body-lg);
+    letter-spacing: var(--makernik-type-body-lg-tracking);
+  }
+
+  .type-body {
+    font: var(--makernik-type-body);
+    letter-spacing: var(--makernik-type-body-tracking);
+  }
+
+  .type-small {
+    font: var(--makernik-type-small);
+    letter-spacing: var(--makernik-type-small-tracking);
+  }
+
+  .type-ui {
+    font: var(--makernik-type-ui);
+    letter-spacing: var(--makernik-type-ui-tracking);
+  }
+
+  .type-label {
+    font: var(--makernik-type-label);
+    letter-spacing: var(--makernik-type-label-tracking);
+  }
+
+  .type-caption {
+    font: var(--makernik-type-caption);
+    letter-spacing: var(--makernik-type-caption-tracking);
+  }
+
+  .type-annotation {
+    font: var(--makernik-type-annotation);
+    letter-spacing: var(--makernik-type-annotation-tracking);
+  }
+
+  /* Copper-text link (brand link tokens): copper-text colour, 1px copper underline; hover turns navy with a
+     2px navy underline. The offset is space-1. */
+  .link-copper,
+  .link-ink {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--makernik-link-underline);
+    text-underline-offset: var(--makernik-space-1);
+  }
+
+  .link-copper {
+    color: var(--makernik-link-text);
+  }
+
+  /* Same underline, for links that keep the ink colour (large list titles). */
+  .link-ink {
+    color: var(--makernik-text-primary);
+  }
+
+  .link-copper:hover,
+  .link-ink:hover {
+    color: var(--makernik-link-hover-text);
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--makernik-link-hover-underline);
+  }
+
+  .link-copper:active,
+  .link-ink:active {
+    color: var(--makernik-link-pressed);
+  }
+
+  /* Brand focus: 2px ring in the focus token at a 2px offset. */
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--makernik-focus-ring);
+    outline-offset: 2px;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
 
   .skip-link {
     position: absolute;
-    left: 1rem;
-    top: -4rem;
+    left: var(--makernik-space-3);
+    top: calc(var(--makernik-space-7) * -1);
     z-index: 80;
-    background: hsl(var(--foreground));
-    color: hsl(var(--background));
-    padding: 0.75rem 1rem;
-    font-family: var(--font-display);
-    font-weight: 600;
+    background: var(--makernik-ink-navy);
+    color: var(--makernik-warm-ivory);
+    padding: var(--makernik-space-3) var(--makernik-space-4);
+    font: var(--makernik-type-ui);
   }
 
   .skip-link:focus {
-    top: 1rem;
+    top: var(--makernik-space-3);
   }
 
   .maze-field {
-    background-color: hsl(40 32% 94%);
+    background-color: var(--makernik-maze-field);
     background-image:
-      linear-gradient(hsl(30 10% 12% / 0.11) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(30 10% 12% / 0.11) 1px, transparent 1px);
-    background-size: 22px 22px;
+      linear-gradient(var(--makernik-maze-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--makernik-maze-grid-line) 1px, transparent 1px);
+    background-size: var(--makernik-space-4) var(--makernik-space-4);
   }
 
   @media (prefers-reduced-motion: reduce) {

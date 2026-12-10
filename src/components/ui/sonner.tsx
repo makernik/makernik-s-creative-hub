@@ -4,7 +4,8 @@ import { Toaster as Sonner, toast } from "sonner";
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme();
+  // Light theme only at launch (makernik/brand v1.1): no dark mode.
+  const { theme = "light" } = useTheme();
 
   return (
     <Sonner
