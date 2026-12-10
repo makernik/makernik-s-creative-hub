@@ -18,7 +18,7 @@ const NotFound = () => {
         <p className="mt-4 text-lg text-muted-foreground">That page doesn’t exist.</p>
         <Link
           to="/"
-          className="mt-8 inline-flex min-h-12 w-fit items-center bg-accent px-5 font-semibold text-accent-foreground hover:bg-[hsl(18_70%_30%)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[hsl(18_70%_28%)]"
+          className="mt-8 inline-flex min-h-12 w-fit items-center bg-primary px-5 font-semibold text-primary-foreground hover:bg-makernik-button-primary-hover active:bg-makernik-button-primary-pressed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Back to the homepage
         </Link>

@@ -3,7 +3,7 @@ import { featuredProject } from "@/data";
 import MazeField from "@/components/features/MazeField";
 
 const primaryClass =
-  "inline-flex min-h-14 w-full items-center justify-center bg-accent px-6 text-lg font-semibold text-accent-foreground transition-colors hover:bg-[hsl(18_70%_30%)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[hsl(18_70%_28%)] sm:w-auto";
+  "inline-flex min-h-14 w-full items-center justify-center bg-primary px-6 text-lg font-semibold text-primary-foreground transition-colors hover:bg-makernik-button-primary-hover active:bg-makernik-button-primary-pressed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:w-auto";
 
 function hostName(url: string) {
   try {
