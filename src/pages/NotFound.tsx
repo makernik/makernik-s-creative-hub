@@ -13,12 +13,12 @@ const NotFound = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col justify-center px-5 py-24">
-        <h1 className="font-display text-5xl font-semibold">Page not found</h1>
-        <p className="mt-4 text-lg text-muted-foreground">That page doesn’t exist.</p>
+      <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col justify-center px-mk-3 py-section">
+        <h1 className="type-display">Page not found</h1>
+        <p className="type-body-lg mt-mk-3 text-muted-foreground">That page doesn’t exist.</p>
         <Link
           to="/"
-          className="mt-8 inline-flex min-h-12 w-fit items-center bg-primary px-5 font-semibold text-primary-foreground hover:bg-makernik-button-primary-hover active:bg-makernik-button-primary-pressed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="focus-ring type-ui mt-mk-5 inline-flex min-h-mk-6 w-fit items-center bg-primary px-mk-4 text-primary-foreground hover:bg-makernik-button-primary-hover active:bg-makernik-button-primary-pressed"
         >
           Back to the homepage
         </Link>

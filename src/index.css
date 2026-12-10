@@ -156,14 +156,51 @@
     letter-spacing: var(--makernik-type-annotation-tracking);
   }
 
+  /* Copper-text link (brand link tokens): copper-text colour, 1px copper underline; hover turns navy with a
+     2px navy underline. The offset is space-1. */
+  .link-copper,
+  .link-ink {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--makernik-link-underline);
+    text-underline-offset: var(--makernik-space-1);
+  }
+
+  .link-copper {
+    color: var(--makernik-link-text);
+  }
+
+  /* Same underline, for links that keep the ink colour (large list titles). */
+  .link-ink {
+    color: var(--makernik-text-primary);
+  }
+
+  .link-copper:hover,
+  .link-ink:hover {
+    color: var(--makernik-link-hover-text);
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--makernik-link-hover-underline);
+  }
+
+  .link-copper:active,
+  .link-ink:active {
+    color: var(--makernik-link-pressed);
+  }
+
+  /* Brand focus: 2px ring in the focus token at a 2px offset. */
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--makernik-focus-ring);
+    outline-offset: 2px;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
 
   .skip-link {
     position: absolute;
-    left: 1rem;
-    top: -4rem;
+    left: var(--makernik-space-3);
+    top: calc(var(--makernik-space-7) * -1);
     z-index: 80;
     background: var(--makernik-ink-navy);
     color: var(--makernik-warm-ivory);
@@ -172,7 +209,7 @@
   }
 
   .skip-link:focus {
-    top: 1rem;
+    top: var(--makernik-space-3);
   }
 
   .maze-field {

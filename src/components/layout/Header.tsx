@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { featuredProject, navLinks } from "@/data";
 
 const ctaClass =
-  "min-h-11 items-center justify-center bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-makernik-button-primary-hover active:bg-makernik-button-primary-pressed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "focus-ring type-ui min-h-mk-6 items-center justify-center bg-primary px-mk-3 text-primary-foreground transition-colors hover:bg-makernik-button-primary-hover active:bg-makernik-button-primary-pressed";
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -34,30 +34,30 @@ const Header = () => {
   const closeMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-foreground/10 bg-background">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:h-20 md:px-8">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-mk-3 px-mk-3 md:h-20 md:px-mk-5">
         {/* Brand lockup: logo/svg/horizontal-navy.svg from makernik/brand. 32px tall on desktop, 28px on
             mobile (108px ink, above the 96px minimum). Horizontal lockup on every size; never the mark alone. */}
         <a
           href="/"
-          className="inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="focus-ring inline-flex items-center"
         >
           <img src="/brand/horizontal-navy.svg" alt="makernik" className="h-7 w-auto md:h-8" />
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Sections">
+        <nav className="hidden items-center gap-mk-5 md:flex" aria-label="Sections">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-foreground/80 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="focus-ring type-ui text-muted-foreground hover:text-makernik-link-hover-text"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-mk-3">
           {mazeLink && (
             <a href={mazeLink} className={`${ctaClass} hidden md:inline-flex`}>
               Make a maze
@@ -66,7 +66,7 @@ const Header = () => {
           <button
             ref={menuButtonRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center text-foreground md:hidden"
+            className="focus-ring inline-flex h-11 w-11 items-center justify-center text-foreground md:hidden"
             onClick={() => setIsMobileMenuOpen((open) => !open)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="site-menu"
@@ -78,20 +78,20 @@ const Header = () => {
       </div>
 
       {isMobileMenuOpen && (
-        <div ref={menuRef} id="site-menu" className="border-t border-foreground/10 bg-background md:hidden">
-          <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4" aria-label="Sections">
+        <div ref={menuRef} id="site-menu" className="border-t border-border bg-background md:hidden">
+          <nav className="mx-auto flex max-w-6xl flex-col gap-mk-1 px-mk-3 py-mk-3" aria-label="Sections">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="px-1 py-3 text-lg font-medium text-foreground"
+                className="focus-ring type-body-lg px-mk-1 py-mk-2 text-foreground hover:text-makernik-link-hover-text"
                 onClick={closeMenu}
               >
                 {link.label}
               </a>
             ))}
             {mazeLink && (
-              <a href={mazeLink} className={`${ctaClass} mt-3 inline-flex`} onClick={closeMenu}>
+              <a href={mazeLink} className={`${ctaClass} mt-mk-3 inline-flex`} onClick={closeMenu}>
                 Make a maze
               </a>
             )}

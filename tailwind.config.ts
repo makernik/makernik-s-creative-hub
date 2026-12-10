@@ -71,6 +71,12 @@ const makernikSpacing = Object.fromEntries(
   [1, 2, 3, 4, 5, 6, 7].map((step) => [`mk-${step}`, `var(--makernik-space-${step})`]),
 );
 
+/** Section rhythm: 64 on mobile (space-7), 2x64 from md. Used as py-section md:py-section-lg. */
+const makernikSections = {
+  section: "var(--makernik-space-7)",
+  "section-lg": "calc(var(--makernik-space-7) * 2)",
+};
+
 export default {
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
@@ -96,7 +102,7 @@ export default {
         semibold: "500",
         bold: "500",
       },
-      spacing: makernikSpacing,
+      spacing: { ...makernikSpacing, ...makernikSections },
       colors: {
         makernik: makernikColors,
         border: cv("--border"),
