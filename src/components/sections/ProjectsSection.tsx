@@ -19,7 +19,7 @@ const ProjectsSection = () => {
                 </p>
                 <h3 className="type-h2">
                   {project.link ? (
-                    <a href={project.link} className="link-ink focus-ring">
+                    <a href={project.link} className="tap-target link-ink focus-ring">
                       {project.title}
                     </a>
                   ) : (

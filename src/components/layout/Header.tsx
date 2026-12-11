@@ -40,7 +40,7 @@ const Header = () => {
             mobile (108px ink, above the 96px minimum). Horizontal lockup on every size; never the mark alone. */}
         <a
           href="/"
-          className="focus-ring inline-flex items-center"
+          className="tap-target focus-ring inline-flex items-center"
         >
           <img src="/brand/horizontal-navy.svg" alt="makernik" className="h-7 w-auto md:h-8" />
         </a>
@@ -50,7 +50,7 @@ const Header = () => {
             <a
               key={link.label}
               href={link.href}
-              className="focus-ring type-ui text-muted-foreground hover:text-makernik-link-hover-text"
+              className="tap-target focus-ring type-ui text-muted-foreground hover:text-makernik-link-hover-text"
             >
               {link.label}
             </a>

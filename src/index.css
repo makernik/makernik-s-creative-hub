@@ -224,6 +224,27 @@
     outline: none;
   }
 
+  /* Touch targets: give short links a hit area at least 44px tall without changing how they look or
+     where anything sits. An invisible ::after overlay, at least 44px tall and 44px wide, is centred horizontally on the link and lined up with its bottom edge, and takes the taps. It grows upward rather than equally in both directions because at 320px the "maze.makernik.com" and "Source" links wrap onto their own line only 8px above "Draw another"; it is
+     out of flow, so layout, underlines and focus rings are unchanged. Links are made inline-block so
+     the overlay is positioned against the link's own box (an inline link that wraps has no single box).
+     44px is a literal: no --makernik-* spacing token is 44px (the scale tops out at 64px and has no
+     44px step). The header menu button and footer icons use the same 44px as Tailwind h-11/w-11. */
+  .tap-target {
+    position: relative;
+    display: inline-block;
+  }
+
+  .tap-target::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translateX(-50%);
+  }
+
   /* Keep keyboard focus clear of the sticky header (WCAG 2.4.11 Focus Not Obscured): when the browser
      scrolls a focused element into view, leave room above it for the header. Header is 64px tall on
      mobile and 80px on desktop; 64 + 32 = 96px matches the sections' scroll-mt-24. Applied to the
