@@ -2,6 +2,7 @@ const ContactSection = () => {
   return (
     <section
       id="contact"
+      tabIndex={-1}
       className="scroll-mt-24 border-t border-border px-mk-3 py-section md:px-mk-5 md:py-section-lg"
     >
       <div className="mx-auto max-w-6xl">

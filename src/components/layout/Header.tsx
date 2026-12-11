@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { featuredProject, navLinks } from "@/data";
+import { focusElement, rememberSectionFocus, sectionIdFromHref } from "@/lib/focusMainOnHash";
 
 const ctaClass =
   "focus-ring type-ui min-h-mk-6 items-center justify-center bg-primary px-mk-3 text-primary-foreground transition-colors hover:bg-makernik-button-primary-hover active:bg-makernik-button-primary-pressed";
@@ -32,6 +33,27 @@ const Header = () => {
   }, [isMobileMenuOpen]);
 
   const closeMenu = () => setIsMobileMenuOpen(false);
+
+  // After a section link in the mobile menu is chosen, close the menu and move focus to that section,
+  // so keyboard and screen reader users carry on from the section instead of the top of the page.
+  // The link unmounts with the menu, which would otherwise drop focus to the page body.
+  const pendingSectionRef = useRef<string | null>(null);
+  const onMenuSectionClick = (href: string) => () => {
+    const id = sectionIdFromHref(href);
+    if (!id && href.includes("#")) {
+      // The section is on another page (this is the not-found page). The browser loads that page;
+      // leave a note so the homepage moves focus to the section once it is there.
+      rememberSectionFocus(href.slice(href.indexOf("#") + 1));
+    }
+    pendingSectionRef.current = id;
+    closeMenu();
+  };
+  useEffect(() => {
+    if (isMobileMenuOpen || !pendingSectionRef.current) return;
+    const id = pendingSectionRef.current;
+    pendingSectionRef.current = null;
+    focusElement(id);
+  }, [isMobileMenuOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
@@ -85,7 +107,7 @@ const Header = () => {
                 key={link.label}
                 href={link.href}
                 className="focus-ring type-body-lg px-mk-1 py-mk-2 text-foreground hover:text-makernik-link-hover-text"
-                onClick={closeMenu}
+                onClick={onMenuSectionClick(link.href)}
               >
                 {link.label}
               </a>

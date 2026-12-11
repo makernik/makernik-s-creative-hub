@@ -2,7 +2,7 @@ import { otherProjects } from "@/data";
 
 const ProjectsSection = () => {
   return (
-    <section id="apps" className="scroll-mt-24 px-mk-3 py-section md:px-mk-5 md:py-section-lg">
+    <section id="apps" tabIndex={-1} className="scroll-mt-24 px-mk-3 py-section md:px-mk-5 md:py-section-lg">
       <div className="mx-auto max-w-6xl">
         <h2 className="type-h1 text-balance">Other apps and experiments</h2>
         <p className="type-body-lg mt-mk-3 max-w-[65ch] text-muted-foreground">Live apps besides MazeMaker.</p>
