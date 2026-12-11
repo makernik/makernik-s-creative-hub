@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { featuredProject } from "@/data";
+import { Link } from "react-router-dom";
+import { featuredProject, projectPath } from "@/data";
 import MazeField from "@/components/features/MazeField";
 
 const primaryClass =
@@ -69,6 +70,10 @@ const HeroSection = () => {
                 <span className="sr-only"> on GitHub (opens in a new tab)</span>
               </a>
             )}
+            <Link to={projectPath(project)} className="link-copper focus-ring type-ui">
+              Details
+              <span className="sr-only"> about {project.title}</span>
+            </Link>
             <button
               type="button"
               onClick={() => setSeed((value) => value + 1)}
