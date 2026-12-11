@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 
 const COLS = 18;
 const ROWS = 12;
+/** Empty margin the drawing leaves around the maze, in CSS px. Shared with the paper alignment below. */
+const PAD = 16;
 
 const DIRS = [
   { dx: 0, dy: -1, wall: 0, opp: 2 },
@@ -79,7 +81,7 @@ function mazeColors() {
 }
 
 function draw(ctx: CanvasRenderingContext2D, width: number, height: number, maze: Maze, revealedCount: number) {
-  const pad = 16;
+  const pad = PAD;
   const cell = Math.min((width - pad * 2) / COLS, (height - pad * 2) / ROWS);
   const gridW = cell * COLS;
   const gridH = cell * ROWS;
@@ -154,9 +156,59 @@ interface MazeFieldProps {
   seed: number;
 }
 
+/**
+ * Lines up the graph-paper background of the surrounding maze field with the maze's own cell lattice.
+ * Repeats the drawing's layout math (same COLS, ROWS and PAD) so the paper squares match the cells in
+ * size and position. Only sets CSS variables on the field; the drawing itself is untouched.
+ */
+function syncPaperGrid(wrap: HTMLElement) {
+  const field = wrap.closest<HTMLElement>(".maze-field");
+  if (!field || field === wrap) return;
+  const rect = wrap.getBoundingClientRect();
+  const cssW = Math.max(1, rect.width);
+  const cssH = Math.max(1, rect.height);
+  const cell = Math.min((cssW - PAD * 2) / COLS, (cssH - PAD * 2) / ROWS);
+  const ox = (cssW - cell * COLS) / 2;
+  const oy = (cssH - cell * ROWS) / 2;
+
+  // Offset of the canvas box inside the field's padding box (where its background starts).
+  const fieldRect = field.getBoundingClientRect();
+  const fieldStyle = getComputedStyle(field);
+  const dx = rect.left - fieldRect.left - (parseFloat(fieldStyle.borderLeftWidth) || 0);
+  const dy = rect.top - fieldRect.top - (parseFloat(fieldStyle.borderTopWidth) || 0);
+
+  // The paper's 1px line sits at the start of each tile; shift it back by half its width so it is
+  // centred on the cell boundary, like the canvas lattice line.
+  const line = parseFloat(fieldStyle.getPropertyValue("--maze-paper-line")) || 1;
+  field.style.setProperty("--maze-paper-cell", `${cell}px`);
+  field.style.setProperty("--maze-paper-x", `${dx + ox - line / 2}px`);
+  field.style.setProperty("--maze-paper-y", `${dy + oy - line / 2}px`);
+}
+
 const MazeField = ({ seed }: MazeFieldProps) => {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const field = wrap.closest<HTMLElement>(".maze-field");
+    const sync = () => syncPaperGrid(wrap);
+    const observer = new ResizeObserver(sync);
+    observer.observe(wrap);
+    if (field && field !== wrap) observer.observe(field);
+    window.addEventListener("resize", sync);
+    sync();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", sync);
+      if (field) {
+        field.style.removeProperty("--maze-paper-cell");
+        field.style.removeProperty("--maze-paper-x");
+        field.style.removeProperty("--maze-paper-y");
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -209,7 +261,7 @@ const MazeField = ({ seed }: MazeFieldProps) => {
   return (
     <div
       ref={wrapRef}
-      className="maze-field absolute inset-0"
+      className="absolute inset-0"
       role="img"
       aria-label="Preview of a maze generated on this page. The walls draw in from the copper start mark and stop at the copper square."
     >

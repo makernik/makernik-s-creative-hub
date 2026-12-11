@@ -212,12 +212,17 @@
     top: var(--makernik-space-3);
   }
 
+  /* Graph paper on the maze field. MazeField sets --maze-paper-cell/x/y so the paper squares match the
+     maze's cell lattice in size and position; until then (or without JS) it falls back to the 24px
+     spacing token at the top-left. --maze-paper-line is the paper's 1px rule (no token for rule widths). */
   .maze-field {
+    --maze-paper-line: 1px;
     background-color: var(--makernik-maze-field);
     background-image:
-      linear-gradient(var(--makernik-maze-grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--makernik-maze-grid-line) 1px, transparent 1px);
-    background-size: var(--makernik-space-4) var(--makernik-space-4);
+      linear-gradient(var(--makernik-maze-grid-line) var(--maze-paper-line), transparent var(--maze-paper-line)),
+      linear-gradient(90deg, var(--makernik-maze-grid-line) var(--maze-paper-line), transparent var(--maze-paper-line));
+    background-size: var(--maze-paper-cell, var(--makernik-space-4)) var(--maze-paper-cell, var(--makernik-space-4));
+    background-position: var(--maze-paper-x, 0) var(--maze-paper-y, 0);
   }
 
   @media (prefers-reduced-motion: reduce) {
