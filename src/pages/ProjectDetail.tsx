@@ -1,129 +1,112 @@
-import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink, Github } from "lucide-react";
-import { projects } from "@/data";
-import { Button } from "@/components/ui/button";
+import { Link, useParams } from "react-router-dom";
+import { getProjectBySlug, hasRealImage } from "@/data";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import NotFound from "@/pages/NotFound";
+
+function hostName(url: string) {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+}
 
 const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
-  const project = projects.find((p) => p.slug === slug);
+  const project = getProjectBySlug(slug);
 
-  if (!project) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Header />
-        <main className="container px-6 md:px-8 py-24">
-          <div className="max-w-2xl mx-auto text-center">
-            <h1 className="font-display text-4xl font-bold mb-4">Project Not Found</h1>
-            <p className="text-muted-foreground mb-8">
-              The project you're looking for doesn't exist.
-            </p>
-            <Button asChild>
-              <Link to="/">Back to Home</Link>
-            </Button>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+  usePageMeta(project ? `${project.title} | makernik` : undefined, project?.summary ?? project?.description);
+
+  // Unknown slugs get the site's 404 page.
+  if (!project) return <NotFound />;
+
+  const kind = project.tags[0] ?? project.category;
 
   return (
     <div className="min-h-screen bg-background">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Header />
-      <main>
-        {/* Hero Image */}
-        <div className="relative h-[50vh] md:h-[60vh] overflow-hidden bg-secondary">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-        </div>
+      <main id="main">
+        <article className="px-mk-3 py-section md:px-mk-5 md:py-section-lg">
+          <div className="mx-auto max-w-6xl">
+            <Link to="/#apps" className="link-copper focus-ring type-ui">
+              Back to all apps
+            </Link>
 
-        {/* Content */}
-        <article className="container px-6 md:px-8 py-12 md:py-16">
-          <div className="max-w-4xl mx-auto">
-            {/* Back Button */}
-            <Button variant="ghost" asChild className="mb-8">
-              <Link to="/#apps">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to apps
-              </Link>
-            </Button>
+            <h1 className="type-display mt-mk-5 text-balance">{project.title}</h1>
+            <p className="type-body-lg mt-mk-4 max-w-[65ch] text-foreground">{project.description}</p>
 
-            {/* Header */}
-            <header className="mb-8">
-              <div className="flex items-center gap-3 mb-4">
-                <span
-                  className={`inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded ${
-                    project.category === "digital"
-                      ? "bg-accent/10 text-accent"
-                      : "bg-foreground/10 text-foreground"
-                  }`}
-                >
-                  {project.category}
-                </span>
+            <dl className="mt-mk-5 grid gap-mk-3 border-y border-border bg-secondary px-mk-3 py-mk-3 md:grid-cols-[repeat(4,minmax(0,1fr))_auto] md:items-end">
+              <div>
+                <dt className="type-label text-foreground">Kind</dt>
+                <dd className="type-small mt-mk-1 text-foreground">{kind}</dd>
               </div>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                {project.title}
-              </h1>
-              <p className="text-xl text-muted-foreground leading-relaxed">
-                {project.description}
-              </p>
-            </header>
-
-            {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-12">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-sm text-muted-foreground bg-secondary px-3 py-1.5 rounded"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* Links */}
-            <div className="flex flex-wrap gap-4 mb-12 pb-12 border-b border-border">
-              {project.link && (
-                <Button variant="outline" asChild>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    View Project
-                  </a>
-                </Button>
+              {project.status && (
+                <div>
+                  <dt className="type-label text-foreground">Status</dt>
+                  <dd className="type-small mt-mk-1 capitalize text-foreground">{project.status}</dd>
+                </div>
               )}
-              {project.github && (
-                <Button variant="outline" asChild>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2"
-                  >
-                    <Github className="w-4 h-4" />
-                    View Code
-                  </a>
-                </Button>
+              {project.summary && (
+                <div className="md:col-span-2">
+                  <dt className="type-label text-foreground">Sheet</dt>
+                  <dd className="type-small mt-mk-1 text-foreground">{project.summary}</dd>
+                </div>
               )}
-            </div>
+              {(project.link || project.github) && (
+                <div className="flex flex-wrap items-center gap-x-mk-3 gap-y-mk-2">
+                  <dt className="sr-only">Links</dt>
+                  {project.link && (
+                    <dd>
+                      <a href={project.link} className="link-copper focus-ring type-ui">
+                        {hostName(project.link)}
+                        <span className="sr-only"> (live {project.title})</span>
+                      </a>
+                    </dd>
+                  )}
+                  {project.github && (
+                    <dd>
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-copper focus-ring type-ui"
+                      >
+                        Source
+                        <span className="sr-only"> for {project.title} on GitHub (opens in a new tab)</span>
+                      </a>
+                    </dd>
+                  )}
+                </div>
+              )}
+            </dl>
 
-            {/* Project Content Placeholder */}
-            <div className="prose prose-lg max-w-none">
-              <p className="text-muted-foreground">
-                More details about this project will be added here. This could include
-                project goals, technical challenges, solutions, and outcomes.
-              </p>
-            </div>
+            {hasRealImage(project) && (
+              <figure className="mt-mk-6">
+                <img
+                  src={project.image}
+                  alt={`Screenshot of ${project.title}`}
+                  className="w-full border border-border"
+                />
+              </figure>
+            )}
+
+            {project.details && project.details.length > 0 && (
+              <section aria-labelledby="project-about" className="mt-mk-6">
+                <h2 id="project-about" className="type-h1 text-balance">
+                  About {project.title}
+                </h2>
+                <div className="type-body mt-mk-4 max-w-[65ch] space-y-mk-3 text-muted-foreground">
+                  {project.details.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         </article>
       </main>

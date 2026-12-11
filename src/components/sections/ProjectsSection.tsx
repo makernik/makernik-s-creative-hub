@@ -1,4 +1,5 @@
-import { otherProjects } from "@/data";
+import { Link } from "react-router-dom";
+import { otherProjects, projectPath } from "@/data";
 
 const ProjectsSection = () => {
   return (
@@ -28,6 +29,10 @@ const ProjectsSection = () => {
                 </h3>
                 {project.status && <p className="type-small capitalize text-foreground">{project.status}</p>}
                 <p className="type-body col-start-2 max-w-[65ch] text-muted-foreground">{project.description}</p>
+                <Link to={projectPath(project)} className="link-copper focus-ring type-ui col-start-3">
+                  Details
+                  <span className="sr-only"> about {project.title}</span>
+                </Link>
               </article>
             ))}
           </div>
