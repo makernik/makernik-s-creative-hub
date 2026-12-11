@@ -17,6 +17,16 @@ const NotFound = () => {
     return () => window.removeEventListener("hashchange", focusMainOnHash);
   }, []);
 
+  // Give this page its own title so tabs and screen readers can tell it apart from the homepage.
+  // Put the previous title back when leaving, so the homepage title (set in index.html) returns.
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = "Page not found | makernik";
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <a href="#main" className="skip-link">
