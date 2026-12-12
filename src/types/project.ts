@@ -25,7 +25,12 @@ export interface Project {
   link?: string;
   github?: string;
   featured?: boolean;
-  status?: "live" | "in-progress" | "paused";
+  status?: "live" | "in-progress" | "paused" | "coming-soon";
+  /**
+   * Google Play listing for an Android app. Optional. While the value still contains "PLACEHOLDER" the
+   * listing is not live, and the detail page shows the button as not live yet.
+   */
+  playStoreUrl?: string;
   /** What Nik still needs to supply for this project. Not rendered. */
   todo?: ProjectTodo[];
 }

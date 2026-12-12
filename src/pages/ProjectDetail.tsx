@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { getProjectBySlug, hasRealImage } from "@/data";
+import { getProjectBySlug, hasRealImage, isPlaceholderPlayStoreUrl, statusLabel } from "@/data";
 import { usePageMeta } from "@/hooks/use-page-meta";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -48,7 +48,7 @@ const ProjectDetail = () => {
               {project.status && (
                 <div>
                   <dt className="type-label text-foreground">Status</dt>
-                  <dd className="type-small mt-mk-1 capitalize text-foreground">{project.status}</dd>
+                  <dd className="type-small mt-mk-1 capitalize text-foreground">{statusLabel(project.status)}</dd>
                 </div>
               )}
               {project.summary && (
@@ -84,6 +84,34 @@ const ProjectDetail = () => {
                 </div>
               )}
             </dl>
+
+            {project.playStoreUrl && (
+              <div className="mt-mk-5 flex flex-wrap items-center gap-x-mk-3 gap-y-mk-2">
+                {/* Google's official badge is not used; this is the site's brand button style.
+                    While the URL is the placeholder, the link stays in the markup but is marked not live
+                    and does not navigate, so nobody lands on a missing Play page. */}
+                <a
+                  href={project.playStoreUrl}
+                  aria-disabled={isPlaceholderPlayStoreUrl(project.playStoreUrl) || undefined}
+                  aria-describedby={isPlaceholderPlayStoreUrl(project.playStoreUrl) ? "play-store-note" : undefined}
+                  onClick={(event) => {
+                    if (isPlaceholderPlayStoreUrl(project.playStoreUrl!)) event.preventDefault();
+                  }}
+                  className={
+                    isPlaceholderPlayStoreUrl(project.playStoreUrl)
+                      ? "focus-ring type-ui inline-flex min-h-mk-6 cursor-not-allowed items-center justify-center border border-input bg-background px-mk-4 text-muted-foreground"
+                      : "focus-ring type-ui inline-flex min-h-mk-6 items-center justify-center bg-primary px-mk-4 text-primary-foreground transition-colors hover:bg-makernik-button-primary-hover active:bg-makernik-button-primary-pressed"
+                  }
+                >
+                  Get it on Google Play
+                </a>
+                {isPlaceholderPlayStoreUrl(project.playStoreUrl) && (
+                  <p id="play-store-note" className="type-small text-muted-foreground">
+                    Not on Google Play yet.
+                  </p>
+                )}
+              </div>
+            )}
 
             {hasRealImage(project) && (
               <figure className="mt-mk-6">

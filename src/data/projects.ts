@@ -1,5 +1,15 @@
 import { Project } from "@/types";
 
+/** Placeholder Google Play URL for Coin Drop. Replace with the real listing URL when it is live. */
+export const COIN_DROP_PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=PLACEHOLDER";
+
+/** True when a Google Play URL is still the placeholder, so the listing is not live yet. */
+export const isPlaceholderPlayStoreUrl = (url: string) => url.includes("PLACEHOLDER");
+
+/** Status text for display. "coming-soon" reads "coming soon", shown as "Coming soon" by the capitalize class. */
+export const statusLabel = (status: NonNullable<Project["status"]>) =>
+  status === "coming-soon" ? "coming soon" : status;
+
 export const projects: Project[] = [
   {
     slug: "mazemaker",
@@ -27,6 +37,19 @@ export const projects: Project[] = [
     status: "live",
     // TODO(nik): summary (one line for the Sheet row), details (longer write-up), a real screenshot for
     // `image`, and a `github` source link if the code is public.
+    todo: ["summary", "details", "screenshot", "source"],
+  },
+  {
+    slug: "coin-drop",
+    title: "Coin Drop",
+    description: "A physics coin pusher game for Android, with an aimed dropper and haptics.",
+    image: "/placeholder.svg",
+    category: "digital",
+    tags: ["Android Game"],
+    status: "coming-soon",
+    // Google Play listing. PLACEHOLDER until the store listing is live; swap in the real URL here.
+    playStoreUrl: COIN_DROP_PLAY_STORE_URL,
+    // TODO(nik): summary, details (longer write-up), a real screenshot for `image`, and a `github` source link.
     todo: ["summary", "details", "screenshot", "source"],
   },
 ];

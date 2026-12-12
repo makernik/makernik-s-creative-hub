@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { getProjectBySlug, hasRealImage, projectPath, projects } from "./projects";
+import {
+  COIN_DROP_PLAY_STORE_URL,
+  getProjectBySlug,
+  hasRealImage,
+  isPlaceholderPlayStoreUrl,
+  otherProjects,
+  projectPath,
+  projects,
+  statusLabel,
+} from "./projects";
 
 describe("projects data", () => {
   it("gives every project a unique, URL-safe slug", () => {
@@ -23,5 +32,20 @@ describe("projects data", () => {
       expect(todo.includes("screenshot")).toBe(!hasRealImage(project));
       expect(todo.includes("source")).toBe(!project.github);
     }
+  });
+
+  it("lists Coin Drop as coming soon, with the Google Play URL in one place", () => {
+    const coinDrop = getProjectBySlug("coin-drop");
+    expect(coinDrop?.title).toBe("Coin Drop");
+    expect(coinDrop?.status).toBe("coming-soon");
+    expect(statusLabel("coming-soon")).toBe("coming soon");
+    expect(coinDrop?.playStoreUrl).toBe(COIN_DROP_PLAY_STORE_URL);
+    expect(projectPath({ slug: "coin-drop" })).toBe("/projects/coin-drop");
+    expect(otherProjects.map((project) => project.slug)).toContain("coin-drop");
+  });
+
+  it("treats a Google Play URL as not live only while it holds the placeholder", () => {
+    expect(isPlaceholderPlayStoreUrl(COIN_DROP_PLAY_STORE_URL)).toBe(true);
+    expect(isPlaceholderPlayStoreUrl("https://play.google.com/store/apps/details?id=com.makernik.coindrop")).toBe(false);
   });
 });
