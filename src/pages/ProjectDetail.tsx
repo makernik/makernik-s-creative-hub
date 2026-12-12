@@ -1,6 +1,5 @@
 import { Link, useParams } from "react-router-dom";
 import { getProjectBySlug, hasRealImage } from "@/data";
-import { usePageMeta } from "@/hooks/use-page-meta";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import NotFound from "@/pages/NotFound";
@@ -16,8 +15,6 @@ function hostName(url: string) {
 const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = getProjectBySlug(slug);
-
-  usePageMeta(project ? `${project.title} | makernik` : undefined, project?.summary ?? project?.description);
 
   // Unknown slugs get the site's 404 page.
   if (!project) return <NotFound />;
