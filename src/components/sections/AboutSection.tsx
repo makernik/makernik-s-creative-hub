@@ -2,7 +2,7 @@ import { skills } from "@/data";
 
 const AboutSection = () => {
   return (
-    <section id="about" className="scroll-mt-24 border-t border-border px-mk-3 py-section md:px-mk-5 md:py-section-lg">
+    <section id="about" tabIndex={-1} className="scroll-mt-24 border-t border-border px-mk-3 py-section md:px-mk-5 md:py-section-lg">
       <div className="mx-auto grid max-w-6xl gap-mk-6 lg:grid-cols-[minmax(0,65ch)_minmax(16rem,22rem)] lg:gap-mk-7">
         <div>
           <h2 className="type-h1 text-balance">

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { focusMainOnHash, focusRememberedSection } from "@/lib/focusMainOnHash";
 import Header from "@/components/layout/Header";
 import HeroSection from "@/components/sections/HeroSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
@@ -16,8 +17,14 @@ const Index = () => {
     };
 
     scrollToHash();
+    focusMainOnHash();
+    focusRememberedSection();
     window.addEventListener("hashchange", scrollToHash);
-    return () => window.removeEventListener("hashchange", scrollToHash);
+    window.addEventListener("hashchange", focusMainOnHash);
+    return () => {
+      window.removeEventListener("hashchange", scrollToHash);
+      window.removeEventListener("hashchange", focusMainOnHash);
+    };
   }, []);
 
   return (
@@ -26,7 +33,7 @@ const Index = () => {
         Skip to content
       </a>
       <Header />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <HeroSection />
         <ProjectsSection />
         <BuildsSection />

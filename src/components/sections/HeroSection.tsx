@@ -55,7 +55,7 @@ const HeroSection = () => {
           </div>
           <div className="flex flex-wrap items-center gap-x-mk-3 gap-y-mk-2 border-t border-border pt-mk-2 md:border-t-0 md:pt-0">
             {project.link && (
-              <a href={project.link} className="link-copper focus-ring type-ui">
+              <a href={project.link} className="tap-target link-copper focus-ring type-ui">
                 {hostName(project.link)}
               </a>
             )}
@@ -64,7 +64,7 @@ const HeroSection = () => {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-copper focus-ring type-ui"
+                className="tap-target link-copper focus-ring type-ui"
               >
                 Source
                 <span className="sr-only"> on GitHub (opens in a new tab)</span>
