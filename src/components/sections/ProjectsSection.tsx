@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
-import { otherProjects, projectPath } from "@/data";
+import { otherProjects, projectPath, statusLabel } from "@/data";
 
 const ProjectsSection = () => {
   return (
     <section id="apps" tabIndex={-1} className="scroll-mt-24 px-mk-3 py-section md:px-mk-5 md:py-section-lg">
       <div className="mx-auto max-w-6xl">
         <h2 className="type-h1 text-balance">Other apps and experiments</h2>
-        <p className="type-body-lg mt-mk-3 max-w-[65ch] text-muted-foreground">Live apps besides MazeMaker.</p>
+        <p className="type-body-lg mt-mk-3 max-w-[65ch] text-muted-foreground">Apps besides MazeMaker.</p>
 
         {otherProjects.length > 0 ? (
           <div className="mt-mk-5 border-b border-border">
@@ -27,7 +27,7 @@ const ProjectsSection = () => {
                     project.title
                   )}
                 </h3>
-                {project.status && <p className="type-small capitalize text-foreground">{project.status}</p>}
+                {project.status && <p className="type-small capitalize text-foreground">{statusLabel(project.status)}</p>}
                 <p className="type-body col-start-2 max-w-[65ch] text-muted-foreground">{project.description}</p>
                 <Link to={projectPath(project)} className="link-copper focus-ring type-ui col-start-3">
                   Details
