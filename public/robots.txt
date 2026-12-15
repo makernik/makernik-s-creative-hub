@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# Generated at build time from src/data/projects.ts (see scripts/seo).
+Sitemap: https://hello.makernik.com/sitemap.xml

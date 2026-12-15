@@ -1,30 +1,16 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { applyMetaToDocument, getPageMeta } from "@/lib/seo";
 
 /**
- * Sets document.title and the meta description for the current page, then restores the previous values
- * when the page unmounts. The static index.html keeps the site-wide defaults for the home page.
+ * Keeps the document's title, description, canonical link, robots tag and link-preview tags in step with
+ * the current route. Mount it once inside the router. The values come from `getPageMeta` (src/lib/seo.ts),
+ * so pages need no head code of their own. Unknown paths and unknown project slugs get the not-found
+ * metadata, which is noindex.
  */
-export function usePageMeta(title: string | undefined, description: string | undefined) {
+export function useRouteMeta() {
+  const { pathname } = useLocation();
   useEffect(() => {
-    if (!title) return;
-
-    const previousTitle = document.title;
-    document.title = title;
-
-    let meta = document.head.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const created = !meta;
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "description";
-      document.head.appendChild(meta);
-    }
-    const previousDescription = meta.content;
-    if (description) meta.content = description;
-
-    return () => {
-      document.title = previousTitle;
-      if (created) meta?.remove();
-      else if (meta) meta.content = previousDescription;
-    };
-  }, [title, description]);
+    applyMetaToDocument(getPageMeta(pathname));
+  }, [pathname]);
 }

@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { fileURLToPath } from "url";
+import { seoPlugin } from "./scripts/seo/vite-plugin";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -14,7 +15,7 @@ export default defineConfig({
       overlay: false,
     },
   },
-  plugins: [react()],
+  plugins: [react(), seoPlugin()],
   build: {
     rollupOptions: {
       // Second entry: the static /lotrdle/ page (GitHub Pages serves lotrdle/index.html for /lotrdle).
