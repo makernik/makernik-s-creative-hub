@@ -40,4 +40,16 @@ External link: https://hidelog.lovable.app
 Image (URL or file path): /placeholder.svg
 Status: live
 Notes (optional): Replace image with real screenshot when available.
+
+Title: MECE Taxonomy
+Slug: mece-taxonomy
+One-sentence description: A free Agent Skill that turns a messy dropdown or picklist into a list people can actually pick from.
+Category: digital
+Tags (3-6): Agent Skill, Claude, Cursor, Business Analysis
+External link: https://github.com/makernik/mece-taxonomy/releases/latest
+GitHub: https://github.com/makernik/mece-taxonomy
+Image (URL or file path): /placeholder.svg
+Status: live
+Longer line (Sheet): Paste a dropdown, or describe the field, and the agent returns two or three options, a MECE checklist, a plain-language usability check, and a decision note you can paste into a requirements document.
+Notes (optional): Longer line taken from the repo README. Version 1.0.0, Apache 2.0. Installs on Claude.ai, Claude Code and Cursor. Sibling skill mece-context ships in the same repo as beta and is not listed separately. Details and a screenshot (for example a worked reply from evals/outputs/servicenow-category.md) still to come.
 ```
