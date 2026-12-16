@@ -40,6 +40,21 @@ export const projects: Project[] = [
     todo: ["summary", "details", "screenshot", "source"],
   },
   {
+    slug: "mece-taxonomy",
+    title: "MECE Taxonomy",
+    description: "A free Agent Skill that turns a messy dropdown or picklist into a list people can actually pick from.",
+    summary:
+      "Paste a dropdown, or describe the field, and the agent returns two or three options, a MECE checklist, a plain-language usability check, and a decision note you can paste into a requirements document.",
+    image: "/placeholder.svg",
+    category: "digital",
+    tags: ["Agent Skill", "Claude", "Cursor", "Business Analysis"],
+    link: "https://github.com/makernik/mece-taxonomy/releases/latest",
+    github: "https://github.com/makernik/mece-taxonomy",
+    status: "live",
+    // TODO(nik): details (longer write-up, one string per paragraph) and a real screenshot for `image`.
+    todo: ["details", "screenshot"],
+  },
+  {
     slug: "coin-drop",
     title: "Coin Drop",
     description: "A physics coin pusher game for Android, with an aimed dropper and haptics.",

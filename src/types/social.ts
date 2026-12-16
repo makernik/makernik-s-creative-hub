@@ -1,7 +1,8 @@
-import { LucideIcon } from "lucide-react";
+import type { ComponentType, SVGProps } from "react";
 
 export interface SocialLink {
-  icon: LucideIcon;
+  /** A Lucide icon or any SVG component that takes className and aria-hidden. */
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
   label: string;
   href: string;
 }

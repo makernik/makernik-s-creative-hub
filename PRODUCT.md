@@ -35,7 +35,7 @@ Confirmed by the repo and the brief:
 - MazeMaker live URL, from that repo’s README: https://maze.makernik.com. Repo description, which matches the brief: “Make and Print mazes at home!”
 - Other apps already in `src/data/projects.ts`: Hidelog only (`https://hidelog.lovable.app`). Jargon Translate is not in this repo, so it is not listed.
 - Contact method already on the site: mailto:makernik27@gmail.com.
-- Social links in `src/data/socialLinks.ts`: GitHub https://github.com/makernik and LinkedIn https://www.linkedin.com/in/nikchaphalkar. Nik does not have an X account. Do not add an X link or a `twitter:site` tag. Keep `twitter:card` and `twitter:image`.
+- Social links in `src/data/socialLinks.ts`: GitHub https://github.com/makernik, LinkedIn https://www.linkedin.com/in/nikchaphalkar, and X https://x.com/nikchaphalkar (@nikchaphalkar, added December 2026). `twitter:site` is `@nikchaphalkar` in `index.html` and `lotrdle/index.html`; project pages inherit it from `index.html`. Keep `twitter:card` and `twitter:image`.
 - Open Graph and Twitter images use the branded preview at `public/og-image.png` (`https://hello.makernik.com/og-image.png`).
 - `npm run lint` must stay clean. Responsive, with text contrast at least 4.5:1, alt text, and visible keyboard focus.
 - There are no physical-build photographs in the repo. The gallery ships with an editable data file and obvious placeholders until Nik adds photos.
