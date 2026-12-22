@@ -24,28 +24,29 @@ keep the apex domain under direct control (redirect only).
    - Custom domain: the chosen subdomain
 6. Wait for HTTPS certificate to issue (often 15-60 minutes).
 
-## Moving hosting to Cloudflare Pages (keeps hello.makernik.com)
+## Moving hosting to Cloudflare (keeps hello.makernik.com)
 
 Goal: Cloudflare builds and serves the site, so GitHub Actions no longer deploys it and the
 repo can go private without using Actions minutes or artifact storage for deploys.
 DNS stays at Porkbun; only the `hello` CNAME changes.
 
-The build needs no changes: `npm run build` writes `dist/`, `public/404.html` (deep-link
-fallback for React Router) and the `/lotrdle/` page work the same on Cloudflare Pages.
-`.node-version` pins Node 20 for the Cloudflare build, matching deploy.yml.
+Set up as a Cloudflare **Worker with static assets** (Workers Builds connected to this repo),
+configured by `wrangler.jsonc`: `npm run build`, then `dist/` is deployed as assets with
+single-page-application fallback, so React Router deep links load directly. Cloudflare's
+Git import requires Vite 6+, so Vite is on 6.x. `.node-version` pins Node 20.
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git →
-   `makernik/makernik-s-creative-hub`, production branch `main`.
-   Build command `npm run build`, output directory `dist`.
-2. Check the site on the `*.pages.dev` address it gives (home, a deep link like
-   `/projects/mazemaker`, and `/lotrdle/`).
-3. Pages project → Custom domains → add `hello.makernik.com`. Cloudflare shows the
-   CNAME target (`<project>.pages.dev`).
-4. Porkbun DNS: change `hello` CNAME from `makernik.github.io` to `<project>.pages.dev`.
-   Wait for Cloudflare to show the domain Active with a certificate.
-5. Only then, in GitHub: Settings → Pages → remove the custom domain and unpublish; remove
-   `.github/workflows/deploy.yml` and `public/CNAME` in a PR.
-6. Make the repo private. ci.yml will then count against Actions minutes (it is small);
-   trim it to pull requests only if minutes get tight.
+1. Done: Workers & Pages → Create → import `makernik/makernik-s-creative-hub`
+   (Worker `makernik-s-creative-hub`). Each branch/PR gets a preview build.
+2. Merge the prep PR, then check the production `*.workers.dev` address
+   (home, a deep link like `/projects/mazemaker`, and `/lotrdle/`).
+3. Worker → Settings → Domains & Routes → add custom domain `hello.makernik.com`.
+   DNS is at Porkbun, not Cloudflare, so either move makernik.com's nameservers to
+   Cloudflare (needed for a Worker custom domain) or keep Porkbun and use a route
+   through a Cloudflare-managed zone. Decide before changing anything.
+4. Once Cloudflare serves hello.makernik.com with a certificate: GitHub → Settings → Pages →
+   remove the custom domain and unpublish; remove `.github/workflows/deploy.yml` and
+   `public/CNAME` in a PR.
+5. Make the repo private. Trim ci.yml to pull requests only to keep Actions use small.
+6. Optional: turn on Cloudflare Web Analytics (cookie-free).
 
-Rollback before step 5: point the `hello` CNAME back at `makernik.github.io`.
+Rollback before step 4: GitHub Pages is still serving; nothing changes until DNS does.
