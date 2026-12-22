@@ -1,0 +1,13 @@
+// Cloudflare Workers static-assets config for makernik.com (hello.makernik.com).
+// Workers Builds runs `npm run build`, then deploys ./dist as static assets. No server code.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "makernik-s-creative-hub",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get index.html so React Router deep links (/projects/...) load directly.
+    // Real files (/lotrdle/, /projects/<slug>/index.html SEO pages, sitemap.xml) are served as-is.
+    "not_found_handling": "single-page-application"
+  }
+}
