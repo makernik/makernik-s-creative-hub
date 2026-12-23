@@ -130,7 +130,7 @@ makernik-s-creative-hub/
 #### ContactSection.tsx
 - **Purpose**: Contact information and social links
 - **Features**:
-  - Email link (makernik27@gmail.com)
+  - Email link (hello@makernik.com)
   - Social media icons (GitHub, Twitter, LinkedIn)
   - Centered layout
   - Hover animations on links
