@@ -11,10 +11,10 @@ const ContactSection = () => {
           Have a project idea, collaboration opportunity, or just want to chat about making things? I'd love to hear from you.
         </p>
         <a
-          href="mailto:makernik27@gmail.com"
+          href="mailto:hello@makernik.com"
           className="link-copper focus-ring type-h2 mt-mk-5 inline-flex min-h-mk-6 items-center"
         >
-          makernik27@gmail.com
+          hello@makernik.com
         </a>
       </div>
     </section>

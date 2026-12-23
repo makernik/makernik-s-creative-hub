@@ -154,7 +154,7 @@
       "kind": "custom",
       "refersTo": "email-link",
       "description": "The contact address, set in Space Grotesk with a copper underline.",
-      "html": "<a class=\"ds-mail\" href=\"mailto:makernik27@gmail.com\">makernik27@gmail.com</a>",
+      "html": "<a class=\"ds-mail\" href=\"mailto:hello@makernik.com\">hello@makernik.com</a>",
       "css": ".ds-mail { display: inline-flex; align-items: center; min-height: 3rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: hsl(var(--foreground)); text-decoration-thickness: 2px; text-decoration-color: hsl(var(--accent)); text-underline-offset: 0.5rem; } .ds-mail:hover { color: hsl(var(--accent)); } .ds-mail:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 4px; }"
     },
     {
