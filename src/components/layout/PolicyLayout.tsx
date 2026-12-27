@@ -1,12 +1,20 @@
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useLayoutEffect } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
 /** Shared shell for the privacy policy pages: skip link, header, a reading column, and the footer. */
 const PolicyLayout = ({ children }: { children: ReactNode }) => {
   // React Router keeps the previous page's scroll position. A policy page should open at the title.
-  useEffect(() => {
-    window.scrollTo(0, 0);
+  // Force an instant jump: html { scroll-behavior: smooth } otherwise animates the reset.
+  useLayoutEffect(() => {
+    const html = document.documentElement;
+    const previous = html.style.getPropertyValue("scroll-behavior");
+    const previousPriority = html.style.getPropertyPriority("scroll-behavior");
+    html.style.setProperty("scroll-behavior", "auto", "important");
+    html.scrollTop = 0;
+    document.body.scrollTop = 0;
+    if (previous) html.style.setProperty("scroll-behavior", previous, previousPriority);
+    else html.style.removeProperty("scroll-behavior");
   }, []);
 
   return (
