@@ -15,11 +15,11 @@ describe("useRouteMeta", () => {
     return <button onClick={() => navigate(to ?? "/")}>go</button>;
   }
 
-  const mount = (start: string) =>
+  const mount = (start: string, to = "/projects/hidelog") =>
     render(
       <MemoryRouter initialEntries={[start]}>
         <Routes>
-          <Route path="*" element={<Harness to="/projects/hidelog" />} />
+          <Route path="*" element={<Harness to={to} />} />
         </Routes>
       </MemoryRouter>,
     );
@@ -34,6 +34,29 @@ describe("useRouteMeta", () => {
     expect(document.title).toBe("Hidelog | makernik");
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
       "https://hello.makernik.com/projects/hidelog/",
+    );
+    expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
+  });
+
+  it("sets the privacy page title, description and canonical", () => {
+    const { getByText } = mount("/nope", "/privacy");
+    act(() => getByText("go").click());
+    expect(document.title).toBe("Privacy Policy | makernik");
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(
+      "How MakerNik handles information when you visit hello.makernik.com, the MakerNik portfolio site.",
+    );
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      "https://hello.makernik.com/privacy/",
+    );
+    expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
+  });
+
+  it("sets the Coin Drop privacy page title, description and canonical", () => {
+    const { getByText } = mount("/nope", "/coin-drop/privacy");
+    act(() => getByText("go").click());
+    expect(document.title).toBe("Coin Drop Privacy Policy | makernik");
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      "https://hello.makernik.com/coin-drop/privacy/",
     );
     expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
   });

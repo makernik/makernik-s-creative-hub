@@ -82,6 +82,14 @@ const ProjectDetail = () => {
               )}
             </dl>
 
+            {project.slug === "coin-drop" && (
+              <p className="mt-mk-5">
+                <Link to="/coin-drop/privacy" className="link-copper focus-ring type-ui">
+                  Privacy policy
+                </Link>
+              </p>
+            )}
+
             {project.playStoreUrl && (
               <div className="mt-mk-5 flex flex-wrap items-center gap-x-mk-3 gap-y-mk-2">
                 {/* Google's official badge is not used; this is the site's brand button style.

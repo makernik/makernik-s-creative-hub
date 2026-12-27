@@ -6,7 +6,7 @@ import type { Project } from "../types/project";
  *
  * It is used three ways, so a page says the same thing everywhere:
  *  - in the browser, `applyMetaToDocument` updates the tags as you move between routes;
- *  - at build time, `applyMetaToHtml` writes the tags into dist/projects/<slug>/index.html;
+ *  - at build time, `applyMetaToHtml` writes the tags into dist/projects/<slug>/index.html and the privacy pages;
  *  - at build time, `buildSitemap` lists every page.
  * This file only holds strings and DOM calls, so the build plugin (scripts/seo) can import it too.
  */
@@ -59,6 +59,30 @@ export const notFoundMeta: PageMeta = {
   noindex: true,
 };
 
+export const privacyMeta: PageMeta = {
+  title: "Privacy Policy | makernik",
+  description:
+    "How MakerNik handles information when you visit hello.makernik.com, the MakerNik portfolio site.",
+  path: "/privacy/",
+  image: SITE_IMAGE,
+  imageAlt: SITE_IMAGE_ALT,
+};
+
+export const coinDropPrivacyMeta: PageMeta = {
+  title: "Coin Drop Privacy Policy | makernik",
+  description:
+    "Coin Drop does not collect or share your personal information. It works offline, has no ads, and does not need an account.",
+  path: "/coin-drop/privacy/",
+  image: SITE_IMAGE,
+  imageAlt: SITE_IMAGE_ALT,
+};
+
+/** React app pages that are not projects. Folder paths end in a slash, like project pages. */
+export const appPages: { path: string; meta: PageMeta }[] = [
+  { path: "/privacy/", meta: privacyMeta },
+  { path: "/coin-drop/privacy/", meta: coinDropPrivacyMeta },
+];
+
 export function projectMeta(project: Project): PageMeta {
   return {
     title: `${project.title} | ${SITE_NAME}`,
@@ -76,6 +100,8 @@ export const staticPages: { path: string }[] = [{ path: "/lotrdle/" }];
 export function getPageMeta(pathname: string): PageMeta {
   const clean = pathname.replace(/\/+$/, "") || "/";
   if (clean === "/") return homeMeta;
+  if (clean === "/privacy") return privacyMeta;
+  if (clean === "/coin-drop/privacy") return coinDropPrivacyMeta;
   const match = /^\/projects\/([^/]+)$/.exec(clean);
   if (match) {
     const project = getProjectBySlug(decodeURIComponent(match[1]));
@@ -90,7 +116,12 @@ const escapeXml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export function sitemapPaths(list: Project[] = projects): string[] {
-  return ["/", ...list.map((project) => `/projects/${project.slug}/`), ...staticPages.map((page) => page.path)];
+  return [
+    "/",
+    ...list.map((project) => `/projects/${project.slug}/`),
+    ...appPages.map((page) => page.path),
+    ...staticPages.map((page) => page.path),
+  ];
 }
 
 export function buildSitemap(list: Project[] = projects): string {

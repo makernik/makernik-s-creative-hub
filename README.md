@@ -36,7 +36,10 @@ Generated at build time by `scripts/seo` from `src/data/projects.ts`, so adding 
   `404.html`. Pages redirects `/projects/<slug>` (no slash) to `/projects/<slug>/`.
 - `dist/og/<slug>.png`: a 1200x630 text card in the brand Open Graph style (project name and summary; the
   description is used when a project has no summary).
-- `dist/sitemap.xml`: `/`, every project page and `/lotrdle/`. `public/robots.txt` points to it.
+- `dist/privacy/index.html` and `dist/coin-drop/privacy/index.html`: the same static HTML treatment for the
+  privacy policy pages.
+- `dist/sitemap.xml`: `/`, every project page, `/privacy/`, `/coin-drop/privacy/` and `/lotrdle/`.
+  `public/robots.txt` points to it.
 
 Page metadata lives in `src/lib/seo.ts`. In the browser the same values are applied on every route change
 (`useRouteMeta`). Unknown paths and unknown project slugs are `noindex` and have no canonical link.

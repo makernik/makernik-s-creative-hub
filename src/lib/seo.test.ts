@@ -5,9 +5,11 @@ import { projects } from "@/data/projects";
 import {
   applyMetaToHtml,
   buildSitemap,
+  coinDropPrivacyMeta,
   getPageMeta,
   homeMeta,
   notFoundMeta,
+  privacyMeta,
   projectMeta,
   projectBlurb,
   SITE_URL,
@@ -22,6 +24,23 @@ describe("getPageMeta", () => {
     expect(getPageMeta("/")).toBe(homeMeta);
     expect(homeMeta.path).toBe("/");
     expect(homeMeta.title).toBe("makernik | Tech and business puzzles, solved");
+  });
+
+  it("gives the privacy pages their own title, description and folder canonical", () => {
+    for (const pathname of ["/privacy", "/privacy/"]) {
+      const meta = getPageMeta(pathname);
+      expect(meta).toBe(privacyMeta);
+      expect(meta.title).toBe("Privacy Policy | makernik");
+      expect(meta.path).toBe("/privacy/");
+      expect(meta.noindex).toBeFalsy();
+    }
+    for (const pathname of ["/coin-drop/privacy", "/coin-drop/privacy/"]) {
+      const meta = getPageMeta(pathname);
+      expect(meta).toBe(coinDropPrivacyMeta);
+      expect(meta.title).toBe("Coin Drop Privacy Policy | makernik");
+      expect(meta.path).toBe("/coin-drop/privacy/");
+      expect(meta.noindex).toBeFalsy();
+    }
   });
 
   it("gives each project its own title, description, canonical and preview image", () => {
@@ -43,7 +62,14 @@ describe("getPageMeta", () => {
   });
 
   it("treats unknown paths and unknown project slugs as noindex not-found pages without a canonical", () => {
-    for (const pathname of ["/nope", "/projects/nope", "/projects", "/projects/mazemaker/extra"]) {
+    for (const pathname of [
+      "/nope",
+      "/projects/nope",
+      "/projects",
+      "/projects/mazemaker/extra",
+      "/coin-drop",
+      "/privacy/extra",
+    ]) {
       const meta = getPageMeta(pathname);
       expect(meta).toBe(notFoundMeta);
       expect(meta.noindex).toBe(true);
@@ -53,12 +79,14 @@ describe("getPageMeta", () => {
 });
 
 describe("buildSitemap", () => {
-  it("lists the home page, every project and /lotrdle/ with absolute URLs", () => {
+  it("lists the home page, every project, the privacy pages and /lotrdle/ with absolute URLs", () => {
     const xml = buildSitemap();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     expect(locs).toEqual([
       "https://hello.makernik.com/",
       ...projects.map((project) => `https://hello.makernik.com/projects/${project.slug}/`),
+      "https://hello.makernik.com/privacy/",
+      "https://hello.makernik.com/coin-drop/privacy/",
       "https://hello.makernik.com/lotrdle/",
     ]);
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
@@ -72,6 +100,18 @@ describe("buildSitemap", () => {
 
 describe("applyMetaToHtml", () => {
   const template = read("index.html");
+
+  it("writes a privacy page's tags into the home page HTML", () => {
+    const html = applyMetaToHtml(template, privacyMeta);
+    expect(html).toContain("<title>Privacy Policy | makernik</title>");
+    expect(attr(html, /<link rel="canonical" href="([^"]+)"/)).toBe(`${SITE_URL}/privacy/`);
+    expect(attr(html, /property="og:url" content="([^"]+)"/)).toBe(`${SITE_URL}/privacy/`);
+    expect(html).not.toContain("noindex");
+
+    const coinDropHtml = applyMetaToHtml(template, coinDropPrivacyMeta);
+    expect(coinDropHtml).toContain("<title>Coin Drop Privacy Policy | makernik</title>");
+    expect(attr(coinDropHtml, /<link rel="canonical" href="([^"]+)"/)).toBe(`${SITE_URL}/coin-drop/privacy/`);
+  });
 
   it("writes a project's tags into the home page HTML", () => {
     const project = projects[0];

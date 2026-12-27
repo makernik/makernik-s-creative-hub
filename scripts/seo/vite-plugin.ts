@@ -2,7 +2,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
 import { projects } from "../../src/data/projects";
-import { applyMetaToHtml, buildSitemap, projectBlurb, projectMeta, projectOgImagePath } from "../../src/lib/seo";
+import {
+  appPages,
+  applyMetaToHtml,
+  buildSitemap,
+  projectBlurb,
+  projectMeta,
+  projectOgImagePath,
+} from "../../src/lib/seo";
 import { createCardRenderer } from "./og-card";
 
 /**
@@ -10,9 +17,11 @@ import { createCardRenderer } from "./og-card";
  *  - dist/projects/<slug>/index.html: dist/index.html with that project's title, description, canonical,
  *    og:* and twitter:* tags. GitHub Pages serves these as real files, so shared links and direct visits
  *    do not go through public/404.html.
+ *  - dist/privacy/index.html and dist/coin-drop/privacy/index.html: the same treatment for the privacy
+ *    policy pages, so a direct visit returns HTTP 200.
  *  - dist/og/<slug>.png: the project's 1200x630 link-preview card.
- *  - dist/sitemap.xml: /, every project page and /lotrdle/.
- * Adding a project to projects.ts is all it takes to get all three.
+ *  - dist/sitemap.xml: /, every project page, the privacy pages, and /lotrdle/.
+ * Adding a project to projects.ts is all it takes to get the project page, preview image and sitemap entry.
  */
 export function seoPlugin(): Plugin {
   let root = process.cwd();
@@ -31,6 +40,12 @@ export function seoPlugin(): Plugin {
       const template = readFileSync(indexPath, "utf8");
       const renderer = createCardRenderer(root);
 
+      for (const page of appPages) {
+        const pageDir = path.join(outDir, ...page.path.split("/").filter(Boolean));
+        mkdirSync(pageDir, { recursive: true });
+        writeFileSync(path.join(pageDir, "index.html"), applyMetaToHtml(template, page.meta));
+      }
+
       for (const project of projects) {
         const pageDir = path.join(outDir, "projects", project.slug);
         mkdirSync(pageDir, { recursive: true });
@@ -48,7 +63,9 @@ export function seoPlugin(): Plugin {
       }
 
       writeFileSync(path.join(outDir, "sitemap.xml"), buildSitemap(projects));
-      console.log(`seo: wrote ${projects.length} project page(s), ${projects.length} preview image(s) and sitemap.xml`);
+      console.log(
+        `seo: wrote ${projects.length} project page(s), ${appPages.length} privacy page(s), ${projects.length} preview image(s) and sitemap.xml`,
+      );
     },
   };
 }
