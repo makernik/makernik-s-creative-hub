@@ -29,7 +29,7 @@ export const projects: Project[] = [
   {
     slug: "hidelog",
     title: "Hidelog",
-    description: "A personal log for capturing patterns, reflections, and daily notes in a simple, focused way.",
+    description: "A hide tanning logbook with step-by-step guidelines.",
     image: "/placeholder.svg",
     category: "digital",
     tags: ["Web App"],

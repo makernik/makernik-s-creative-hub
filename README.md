@@ -5,7 +5,7 @@ Personal creative portfolio showcasing digital and physical maker projects.
 ## Featured Projects
 
 - **MazeMaker** — Make and Print mazes at home! Live at https://maze.makernik.com
-- **Hidelog** — A personal log. Live at https://hidelog.lovable.app
+- **Hidelog** — A hide tanning logbook with step-by-step guidelines. Live at https://hidelog.lovable.app
 
 ## Tech Stack
 

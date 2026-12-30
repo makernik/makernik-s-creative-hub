@@ -33,7 +33,7 @@ Notes (optional): Featured on the homepage. Longer line, from the MazeMaker READ
 
 Title: Hidelog
 Slug: hidelog
-One-sentence description: A personal log for capturing patterns, reflections, and daily notes in a simple, focused way.
+One-sentence description: A hide tanning logbook with step-by-step guidelines.
 Category: digital
 Tags (3-6): Web App
 External link: https://hidelog.lovable.app
