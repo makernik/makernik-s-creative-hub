@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaving mtu.edu email</title>
+<meta name="description" content="Unofficial, illustrated guide for Michigan Tech alumni: forward your mtu.edu mail, copy your old messages and move your logins before accounts are retired on January 4, 2027.">
+<!-- Hidden from search while Nik tests it. Delete this line when the guide is ready to share. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hello.makernik.com/leaving-mtu-email/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Leaving mtu.edu email">
+<meta property="og:description" content="Pick your situation and get an illustrated, step-by-step plan. Unofficial guide for alumni.">
+<meta property="og:url" content="https://hello.makernik.com/leaving-mtu-email/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1330);--ink:light-dark(#101a3a,#eef2ff);--soft:light-dark(#48547a,#b3bfe6);--blue:light-dark(#2350cf,#1a3a9c);--tint:light-dark(#e6edff,#18225a);--line:light-dark(#b9c8f5,#3a4a94);--link:light-dark(#1c45bd,#a9c0ff);--red:light-dark(#cf2a22,#e8463d);--card:light-dark(#fff,#131b42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,p,ul,ol,fieldset,figure{margin:0;padding:0}h1{font-weight:800;font-size:clamp(34px,5.4vw,52px);line-height:1.05}
+h2{font-weight:800;font-size:clamp(27px,3.6vw,36px);line-height:1.1}h3{font-weight:800;font-size:20px;line-height:1.25}
+p{max-width:66ch}a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:#cf2a22;color:#fff;font-weight:800;text-decoration:none}
+.btn.alt{background:none;border:2px solid var(--line);color:var(--ink)}
+svg{display:block}.ic{width:40px;height:40px;flex:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mail" viewBox="0 0 48 48"><rect x="4" y="11" width="40" height="28" rx="3" fill="#fff" stroke="#2350cf" stroke-width="2.5"/><path d="M5 13l19 15 19-15" fill="none" stroke="#cf2a22" stroke-width="2.5"/></symbol>
+<symbol id="box" viewBox="0 0 48 48"><path d="M5 16h38v25a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#d79a5b"/><path d="M9 6h30l4 10H5z" fill="#b97a3d"/><path d="M20 6h8l1 10v9H19v-9z" fill="#f3dcbf"/></symbol>
+<symbol id="key" viewBox="0 0 48 48"><circle cx="15" cy="24" r="10" fill="none" stroke="#e9a92b" stroke-width="6"/><path d="M25 24h19M36 24v9M43 24v7" fill="none" stroke="#e9a92b" stroke-width="6"/></symbol>
+<symbol id="clock" viewBox="0 0 48 48"><circle cx="24" cy="25" r="19" fill="#fff" stroke="#2350cf" stroke-width="4"/><path d="M24 25V6a19 19 0 0 1 16.500 9.500z" fill="#cf2a22"/><path d="M24 13v12l8 6" fill="none" stroke="#101a3a" stroke-width="3.500" stroke-linecap="round"/></symbol>
+<symbol id="move" viewBox="0 0 48 48"><rect x="2" y="15" width="24" height="18" rx="2" fill="#fff" stroke="#2350cf" stroke-width="2.500"/><path d="M3 17l11 8 11-8" fill="none" stroke="#2350cf" stroke-width="2.500"/><path d="M29 24h15M37 16l8 8-8 8" fill="none" stroke="#cf2a22" stroke-width="4.500"/></symbol>
+<symbol id="fork" viewBox="0 0 48 48"><path d="M24 45V27C24 17 11 19 10 7M24 27c0-10 13-8 14-20" fill="none" stroke="#2350cf" stroke-width="5"/><path d="M3 13l7-9 7 9zM31 13l7-9 7 9z" fill="#cf2a22"/></symbol>
+<symbol id="home" viewBox="0 0 48 48"><path d="M8 22h32v21H8z" fill="#cfdcff"/><path d="M2 24L24 5l22 19-4 4-18-15L6 28z" fill="#2350cf"/><path d="M19 29h10v14H19z" fill="#cf2a22"/></symbol>
+<symbol id="phone" viewBox="0 0 48 48"><rect x="12" y="3" width="24" height="42" rx="5" fill="#101a3a" stroke="#7583ad" stroke-width="2"/><rect x="15" y="9" width="18" height="28" fill="#cfdcff"/><path d="M15 15h18M15 21h12" stroke="#2350cf" stroke-width="3"/><circle cx="24" cy="41" r="1.800" fill="#fff"/></symbol>
+<symbol id="lock" viewBox="0 0 48 48"><path d="M14 22v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#7583ad" stroke-width="5"/><rect x="8" y="21" width="32" height="23" rx="4" fill="#cf2a22"/><circle cx="24" cy="31" r="3.500" fill="#fff"/><path d="M24 32v6" stroke="#fff" stroke-width="3"/></symbol>
+<symbol id="pc" viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="24" rx="3" fill="#101a3a" stroke="#7583ad" stroke-width="2"/><rect x="10" y="12" width="28" height="18" fill="#cfdcff"/><path d="M2 36h44l-3 5H5z" fill="#7583ad"/></symbol>
+<symbol id="file" viewBox="0 0 48 48"><path d="M10 3h20l9 9v33H10z" fill="#fff" stroke="#2350cf" stroke-width="2.500"/><path d="M30 3v9h9" fill="#cfdcff" stroke="#2350cf" stroke-width="2.500"/><path d="M16 22h16M16 29h16M16 36h10" stroke="#cf2a22" stroke-width="3"/></symbol>
+<symbol id="ppl" viewBox="0 0 48 48"><circle cx="17" cy="15" r="8" fill="#cf2a22"/><path d="M3 42c0-20 28-20 28 0z" fill="#cf2a22"/><circle cx="33" cy="18" r="7" fill="#2350cf"/><path d="M21 42c0-18 25-18 25 0z" fill="#2350cf"/></symbol>
+<symbol id="inbox" viewBox="0 0 48 48"><path d="M4 38V22a10 10 0 0 1 10-10h22a9 9 0 0 1 9 9v17z" fill="#cf2a22"/><path d="M4 38V22a10 10 0 0 1 20 0v16z" fill="#97170f"/><path d="M36 20V4h8v7h-5" fill="none" stroke="#e9a92b" stroke-width="3.500"/></symbol>
+<symbol id="tree" viewBox="0 0 40 70"><path d="M20 0q5 14 12 20h-6q4 11 11 17h-7q4 13 10 19H0q6-6 10-19H3q7-6 11-17H8Q15 14 20 0z"/><path d="M17 56h6v14h-6z"/></symbol>
+</defs></svg>
+
+<style>
+#top{background:var(--blue);color:#fff;padding-top:22px;padding-bottom:0}
+#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 44px;align-items:center;padding-bottom:36px}
+.un{grid-column:1/-1;max-width:none;font-size:15px;color:#dbe5ff}
+#top .lead{margin-top:14px}#when{margin-top:12px;font-weight:800}
+.scene{align-self:end}.scene svg{width:100%;height:auto;border-radius:14px;background:light-dark(#1a40b3,#132c7c)}
+.scene text{font:800 14px Overpass,"Segoe UI",sans-serif;text-anchor:middle}
+.scene .t{transition:transform .9s cubic-bezier(.5,0,.2,1)}.scene .on{transform:translate(206px,0)}
+.scene .r{transform-box:fill-box;transform-origin:center;transform:translateY(12px) rotate(-16deg);transition:transform .9s}.scene .on .r{transform:translateY(-10px)}
+.flake{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(20px)}}
+.sw{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sw button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left;padding:14px;border:2px solid #7f9dff;border-radius:12px;background:#0000001f;color:#fff;min-height:44px}
+.sw button[aria-checked=true]{background:#fff;color:#101a3a;border-color:#fff}
+.sw i{width:52px;height:30px;border-radius:15px;background:#0b1f63;position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw [aria-checked=true] i{background:#cf2a22}.sw [aria-checked=true] i::after{transform:translateX(22px)}
+.sw b{font-weight:800;line-height:1.2}.sw span{grid-column:1/-1;font-size:15px;line-height:1.4}
+@media(max-width:760px){#top .in{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:minmax(0,1fr);gap:8px}.sw button{padding:10px 12px}}
+</style>
+<header id="top" class="band"><div class="in">
+<p class="un">Unofficial guide. Not run by or affiliated with Michigan Tech. This page never asks for a password.</p>
+<div><h1>Move out of your mtu.edu inbox</h1>
+<p class="lead">Alumni accounts are retired on January 4, 2027. Your new mail, your old mail and your logins each move separately. Flip the switches to see what January 5 looks like.</p>
+<p id="when">MTU asks alumni to register forwarding by December 31, 2026.</p></div>
+<div class="scene"><svg viewBox="0 0 400 292" role="img" aria-label="Two mailboxes in the snow. The things you have moved sit by the new red mailbox. The things you haven't are stuck in the snow by the old mtu.edu one.">
+<g fill="#fff" class="flake"><circle cx="24" cy="48" r="3"/><circle cx="72" cy="22" r="2"/><circle cx="130" cy="60" r="3"/><circle cx="186" cy="28" r="2.500"/><circle cx="214" cy="88" r="3"/><circle cx="262" cy="40" r="2"/><circle cx="352" cy="26" r="3"/><circle cx="386" cy="74" r="2"/><circle cx="160" cy="112" r="2"/></g>
+<path d="M0 172C60 128 120 150 180 138s130-34 220 10v90H0z" fill="#6f93f7"/>
+<g fill="#143289"><use href="#tree" x="2" y="104" width="36" height="66"/><use href="#tree" x="176" y="92" width="42" height="78"/><use href="#tree" x="208" y="112" width="30" height="56"/><use href="#tree" x="366" y="98" width="38" height="70"/></g>
+<path d="M0 178C80 156 140 178 210 168s130-8 190 6v118H0z" fill="#d5e0ff"/>
+<g transform="translate(100 158)"><path d="M-6 0H6v66H-6z" fill="#5a4634"/><path d="M-65 0V-32A22 22 0 0 1-43-54H43A22 22 0 0 1 65-32V0z" fill="#5d6a92"/><path d="M-65 0V-32a22 22 0 0 1 44 0V0z" fill="#3f4a6e"/><path d="M-62-42q14-22 36-20 30-8 58-2 26 0 30 22-14-8-28-2-20-8-40-2-18-6-30 2-14-4-26 2z" fill="#fff"/><text x="22" y="-14" fill="#fff">mtu.edu</text></g>
+<g transform="translate(300 158)"><path d="M-6 0H6v66H-6z" fill="#5a4634"/><path d="M-65 0V-32A22 22 0 0 1-43-54H43A22 22 0 0 1 65-32V0z" fill="#d8332a"/><path d="M-65 0V-32a22 22 0 0 1 44 0V0z" fill="#97170f"/><path d="M48-34v-50h5v50z" fill="#fff"/><path d="M53-84h20v14H53z" fill="#e9a92b"/><text x="20" y="-14" fill="#fff">new inbox</text></g>
+<g class="t on" data-i="0"><g class="r"><use href="#mail" x="135" y="202" width="46" height="46"/></g></g>
+<g class="t" data-i="1"><g class="r"><use href="#box" x="67" y="196" width="44" height="44"/></g></g>
+<g class="t" data-i="2"><g class="r"><use href="#key" x="7" y="200" width="44" height="44"/></g></g>
+<path d="M0 240q40-12 78-3 40 9 80-1 44-10 84 1 40 9 82-1 40-9 76 2v54H0z" fill="#fff"/>
+<g fill="#101a3a"><g class="t on" data-i="0"><text x="158" y="272">New mail</text></g><g class="t" data-i="1"><text x="89" y="272">Old mail</text></g><g class="t" data-i="2"><text x="29" y="272">Logins</text></g></g>
+</svg></div>
+<div class="sw" id="sw"></div>
+</div></header>
+
+<style>
+#dates{background:var(--tint);padding-block:28px}
+#dates ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+#dates li{position:relative;padding:36px 16px 0 0;font-size:16px;line-height:1.4}
+#dates li::before{content:"";position:absolute;top:8px;left:0;right:0;height:4px;background:var(--line)}
+#dates li::after{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--blue);border:4px solid var(--tint);box-shadow:0 0 0 2px var(--link)}
+#dates .now::after{background:var(--red);box-shadow:0 0 0 3px var(--red)}#dates .now b::after{content:" (now)";color:var(--red)}
+#dates b{display:block;font-weight:800;font-size:20px}
+@media(max-width:700px){#dates ol{grid-template-columns:minmax(0,1fr)}#dates li{padding:0 0 18px 34px}#dates li:last-child{padding-bottom:0}#dates li::before{top:6px;bottom:-6px;left:8px;right:auto;width:4px;height:auto}#dates li:last-child::before{display:none}#dates li::after{top:3px}}
+</style>
+<section id="dates" class="band" aria-label="Key dates"><div class="in"><ol>
+<li data-d="1231"><b>Thu, Dec 31</b>Register forwarding. Start your export so it has time to finish.</li>
+<li data-d="101"><b>Fri to Sun, Jan 1 to 3</b>Download the export. Move your most important logins.</li>
+<li data-d="104"><b>Mon, Jan 4</b>Accounts are retired and forwarding starts. MTU gives no time of day, so treat Sunday night as the end.</li>
+<li data-d="105"><b>After that</b>Import old mail whenever you like. Send yourself a test.</li>
+</ol></div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:22px 0 14px}
+.cards button{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--card);line-height:1.25}
+.cards button b{font-weight:800}.cards button small{font-size:14px;color:var(--soft);line-height:1.35}
+.cards .ic{width:52px;height:52px}
+.cards [aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+#tune{border:2px solid var(--line);border-radius:12px;padding:0 16px}
+#tune summary{min-height:48px;padding:11px 0;cursor:pointer;font-weight:600}#tune summary u{color:var(--link);font-weight:800;text-underline-offset:3px}
+#q{display:grid;gap:16px;padding:4px 0 18px}
+fieldset{border:0}legend{font-weight:800;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:22px;font-size:16px;line-height:1.2}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}.chips input:focus-visible+span{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+</style>
+<main>
+<section id="pick" class="band" style="padding-bottom:20px"><div class="in">
+<h2>Which one sounds like you?</h2>
+<div class="cards" id="cards"></div>
+<details id="tune"><summary><span id="ans"></span> <u>Change</u></summary><div id="q"></div></details>
+</div></section>
+
+<style>
+#plan{padding-top:16px}
+.head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.who{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}.who button{min-height:44px;padding:6px 14px;border:0;background:none;font-size:16px}.who [aria-pressed=true]{background:var(--blue);color:#fff;font-weight:800}
+.bar{height:12px;border-radius:6px;background:var(--tint);overflow:hidden;margin:14px 0 6px}.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.count{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.alert{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--tint);max-width:none}.alert b{font-weight:800}
+.routes{display:grid;gap:20px;margin:22px 0 8px;padding:20px;border-radius:14px;background:var(--tint)}
+.routes h3{font-size:17px;margin-bottom:10px}
+.rt{display:flex;align-items:center;gap:8px}
+.nd{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:15px;line-height:1.25;flex:0 1 128px;font-weight:600}
+.ar{flex:1 1 60px;text-align:center;font-size:14px;line-height:1.25;color:var(--soft);display:flex;flex-direction:column;gap:4px;align-self:flex-start;padding-top:2px}
+.ar::after{content:"";height:14px;background:var(--red);clip-path:polygon(0 36%,calc(100% - 12px) 36%,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,calc(100% - 12px) 64%,0 64%)}
+@media(max-width:640px){.rt{flex-direction:column;align-items:flex-start;gap:4px}.nd{flex-direction:row;flex:none;text-align:left;gap:12px}.ar{flex:none;align-self:auto;flex-direction:row-reverse;align-items:center;gap:22px;padding:0 0 0 13px;text-align:left}.ar::after{width:14px;height:32px;flex:none;clip-path:polygon(36% 0,64% 0,64% calc(100% - 12px),100% calc(100% - 12px),50% 100%,0 calc(100% - 12px),36% calc(100% - 12px))}}
+.grp{margin-top:34px;padding-bottom:8px;border-bottom:4px solid var(--blue);font-size:24px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:22px 0;border-bottom:2px solid var(--line)}
+.tick{width:44px;height:44px;border-radius:50%;border:3px solid var(--link);background:none;display:grid;place-items:center;padding:0}.tick svg{width:24px;height:24px;opacity:0}
+.step.ok .tick{background:var(--red);border-color:var(--red)}.step.ok .tick svg{opacity:1}
+.step.ok .more{display:none}.step.ok h3{color:var(--soft);text-decoration:line-through;text-decoration-thickness:2px}
+.step h3{padding-top:10px}.more{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 32px;margin-top:8px}.more.solo{grid-template-columns:minmax(0,1fr)}
+.tx{display:grid;gap:12px;align-content:start;justify-items:start}.tx small{font-size:15px;color:var(--soft);line-height:1.45}
+.fw{display:grid;gap:10px;align-content:start}
+.frames{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px;scroll-padding-inline:4px}
+.frames figure{flex:0 0 min(258px,84%);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+figcaption{font-size:15px;line-height:1.4}figcaption b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;margin-right:8px;font-weight:800}
+.win{border:2px solid #7f94d6;border-radius:10px;overflow:hidden;background:#fff;color:#101a3a;font-size:14px;line-height:1.3;height:208px;display:flex;flex-direction:column}
+.win header{background:#d5e0ff;padding:7px 10px;font-weight:600;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.win div{flex:1;display:flex;flex-direction:column;gap:8px;padding:12px;justify-content:center}
+.win p{margin:0}.win .h{font-weight:800;font-size:15px}.win .it,.win .f{padding:7px 10px;border-radius:6px;background:#eef2ff}.win .f{background:#fff;border:1.500px solid #7583ad}
+.win .b{align-self:flex-start;padding:7px 12px;border-radius:6px;background:#2350cf;color:#fff;font-weight:800}.win .g{background:#1d7a3f;color:#fff;padding:8px 10px;border-radius:6px;font-weight:600}
+.win .c{display:flex;gap:8px;align-items:center}.win .c::before{content:"";flex:none;width:16px;height:16px;border-radius:4px;border:2px solid #7583ad}.win .c.y::before{background:#2350cf;border-color:#2350cf;box-shadow:inset 0 0 0 2.500px #fff}
+.win .hit{outline:3px solid #cf2a22;outline-offset:2px}.win .c.hit{border-radius:4px}
+.nav{display:flex;gap:8px}.nav[hidden]{display:none}.nav button{width:48px;height:44px;border:2px solid var(--line);border-radius:8px;background:none;font-size:20px;line-height:1}
+.copy{display:grid;gap:8px;width:100%;padding:12px 14px;border-radius:10px;background:var(--tint);font-size:16px}.copy button{justify-self:start}
+@media(max-width:820px){.more{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.step{grid-template-columns:minmax(0,1fr) 44px}.tick{grid-column:2;grid-row:1}.step h3{grid-column:1;grid-row:1}.more{grid-column:1/-1!important}}
+</style>
+<section id="plan" class="band"><div class="in">
+<div class="head"><h2>Your plan</h2><div class="who" id="who" role="group" aria-label="Which account"><button data-w="0">First account</button><button data-w="1">Second account</button></div></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="count"><p id="count" aria-live="polite"></p><button class="btn alt" id="cp">Copy as a checklist</button></div>
+<div id="alerts"></div>
+<div class="routes" id="routes"></div>
+<div id="steps"></div>
+<p style="margin-top:16px;font-size:15px;color:var(--soft)">The screens are simplified drawings, not screenshots, so real buttons may look a little different. What you tick stays in this browser.</p>
+</div></section>
+
+<style>
+#logins{background:var(--blue);color:#fff}#logins a{color:#fff}
+#logins .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start}
+#logins h2+p{margin-top:12px}
+.ord{list-style:none;display:grid;gap:0}.ord li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding-bottom:14px;position:relative}.ord li::before{content:"";position:absolute;left:15px;top:8px;bottom:-8px;width:4px;background:#7f9dff}.ord li:last-child::before{display:none}.ord li b{position:relative;width:34px;height:34px;border-radius:50%;background:#fff;color:#2350cf;display:grid;place-items:center;font-weight:800}.ord li span{padding-top:4px}
+.find{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 34px}.find button{text-align:left;padding:12px 14px;border:2px solid #7f9dff;border-radius:10px;background:none;font-size:15px;line-height:1.35;display:grid;gap:6px;align-content:start}.find code{font:600 14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}.find em{font-style:normal;font-weight:800;text-decoration:underline;align-self:end}
+.lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px;margin-top:16px}.lg h3{font-size:18px;margin-bottom:6px}
+.lg label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;min-height:44px;padding:6px 0;font-size:16px;line-height:1.3;cursor:pointer}.lg input{width:24px;height:24px;margin:0;accent-color:#cf2a22}.lg input:checked+span{opacity:.75;text-decoration:line-through}
+@media(max-width:900px){.find,.lg{grid-template-columns:repeat(2,minmax(0,1fr))}#logins .top{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.find,.lg{grid-template-columns:minmax(0,1fr)}.lg{gap:18px}}
+</style>
+<section id="logins" class="band"><div class="in">
+<div class="top"><div><h2>Find the logins tied to your old address</h2>
+<p>If you registered forwarding, emailed codes and password resets should still reach you after January 4. <b>“Sign in with Google” won't work</b>, because the account behind it is gone. Fix those first.</p>
+<p style="margin-top:12px"><a href="https://myaccount.google.com/connections">See every site using “Sign in with Google”</a> while signed in to your MTU account.</p></div>
+<ol class="ord"><li><b>1</b><span>Add your new address to the site.</span></li><li><b>2</b><span>Confirm it from the new inbox.</span></li><li><b>3</b><span>Make it the primary, and set a password if you used Google to sign in.</span></li><li><b>4</b><span>Sign out, sign back in, then remove the old address.</span></li></ol></div>
+<h3 style="margin-top:26px">Searches to run in your MTU inbox</h3>
+<div class="find" id="find"></div>
+<h3 id="lgc" style="font-size:22px"></h3>
+<div class="lg" id="lg"></div>
+</div></section>
+
+<style>
+#fix details{border-bottom:2px solid var(--line)}#fix summary{cursor:pointer;padding:14px 0;min-height:48px;font-weight:800;font-size:18px}#fix details p{padding:0 0 18px}#fix details p+p{margin-top:-6px}
+#src{background:var(--tint);font-size:16px}#src ul{columns:2;column-gap:48px;margin:12px 0 18px;list-style:none}#src li{break-inside:avoid;padding:5px 0}@media(max-width:700px){#src ul{columns:1}}
+</style>
+<section id="fix" class="band"><div class="in"><h2 style="margin-bottom:14px">If something goes wrong</h2>
+<details open><summary>“Transfer your content is only available to authorized accounts”</summary><p>You're probably signed in to two Google accounts at once. Open a private or incognito window, sign in with only your MTU account, and try again.</p></details>
+<details><summary>The confirmation code doesn't work</summary><p>Codes last 24 hours, work once, and only the newest one counts. Ask for a new code and open that email in the destination inbox itself. A forwarded copy won't work.</p></details>
+<details><summary>The export isn't ready, or the link expired</summary><p>Exports can take from minutes to a few days. Links last about 7 days and allow 5 downloads. If yours is slow, start a second export with only Mail ticked. If it expired, make a new one while you can still sign in.</p></details>
+<details><summary>The transfer ran out of room</summary><p>Free Google accounts share 15 GB across Gmail, Drive and Photos. Clear space, buy more, or skip the transfer and keep the export file instead.</p></details>
+<details><summary>Thunderbird says ImportExportTools NG isn't compatible</summary><p>The add-on sometimes lags behind new Thunderbird versions. Without it: close Thunderbird, copy the export into the profile's Mail/Local Folders folder, remove “.mbox” from the file name, and reopen Thunderbird. Work on a copy of the file.</p></details>
+<details><summary>I missed December 31</summary><p>MTU's pages don't say late sign-ups are refused. Try the forwarding form anyway, then contact MTU IT at it-help@mtu.edu or 906-487-1111.</p></details>
+</div></section>
+</main>
+<footer id="src" class="band"><div class="in"><h2 style="font-size:24px">Checked December 31, 2026 against</h2><ul>
+<li><a href="https://blogs.mtu.edu/alumni/2026/12/08/changes-to-alumni-mtu-edu-email-accounts/">MTU: changes to alumni accounts</a></li>
+<li><a href="https://servicedesk.mtu.edu/TDClient/1801/Portal/KB/Article/147616/Michigan-Tech-Google-Account-Access-Eligibility-and-Data-Transfer">MTU: account access and data transfer</a></li>
+<li><a href="https://servicedesk.mtu.edu/TDClient/1801/Portal/KB/Article/173949/How-to-Set-Up-Email-Forwarding">MTU: set up email forwarding</a></li>
+<li><a href="https://servicedesk.mtu.edu/TDClient/1801/Portal/KB/Article/173968/Transferring-your-MTU-Gmail-Account-to-a-Non-MTU-Gmail-Account">MTU: transfer to another Gmail account</a></li>
+<li><a href="https://servicedesk.mtu.edu/TDClient/1801/Portal/KB/Article/173978/How-to-Use-the-Google-Takeout-Tool">MTU: use Google Takeout</a></li>
+<li><a href="https://support.google.com/accounts/answer/6386856">Google: copy content from a school account</a></li>
+<li><a href="https://support.google.com/accounts/answer/3024190">Google: download your data</a></li>
+<li><a href="https://www.fastmail.com/help/receive/migratemail.html">Fastmail: import your mail</a></li>
+<li><a href="https://proton.me/support/switch-from-gmail-to-proton">Proton: move from Gmail</a></li>
+<li><a href="https://proton.me/support/import-export-mbox-eml-using-proton-mail-bridge">Proton: import an mbox file</a></li>
+<li><a href="https://computing.sas.upenn.edu/node/2942">Penn: Takeout files in Thunderbird</a></li>
+<li><a href="https://computing.sas.upenn.edu/node/2941">Penn: Takeout files in Apple Mail</a></li></ul>
+<p>Stuck on the MTU side? Contact MTU IT at <a href="mailto:it-help@mtu.edu">it-help@mtu.edu</a> or 906-487-1111. MTU's own pages win if they disagree with this one.</p>
+<p style="margin-top:12px">Made by <a href="https://hello.makernik.com/">makernik</a>. Unofficial, and not affiliated with Michigan Tech.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),ic=n=>`<svg class="ic" aria-hidden="true"><use href="#${n}"/></svg>`;
+const FORM='https://apps.mtu.edu/selfservice/student/alumni-email',IT='it-help@mtu.edu or 906-487-1111';
+
+/* questions and presets */
+const Q={sign:['Can you sign in to your MTU account?',{yes:'Yes',no:'No'}],
+home:['Where should new mail go?',{gmail:'Gmail',fastmail:'Fastmail',proton:'Proton Mail',icloud:'iCloud Mail',outlook:'Outlook or Yahoo',domain:'My own domain',undecided:'Not sure yet'}],
+old:['What about your old mail?',{move:'Move it into the new inbox',file:'Save a copy as a file',skip:"I don't need it"}],
+dev:['What are you using?',{pc:'Windows or Linux',mac:'Mac',phone:'Phone or tablet only'}],
+grad:['When did you graduate?',{old:'Before May 2026',late:'May 2026 or later'}]};
+const base={sign:'yes',home:'undecided',old:'file',dev:'pc',grad:'old'};
+const CARDS=[['quick','clock','I have ten minutes','Save everything now, decide later',{}],
+['gmail','move','Gmail is fine','Copy it straight across',{home:'gmail',old:'move'}],
+['nogmail','fork','Anything but Gmail','Fastmail, Proton, iCloud and others',{home:'fastmail',old:'move'}],
+['domain','home','I own a domain','An address nobody can take away',{home:'domain',old:'move'}],
+['phone','phone','I only have my phone','What you can finish without a computer',{dev:'phone'}],
+['locked','lock',"I can't sign in",'Get back in first',{sign:'no'}]];
+const fresh=()=>({...base,done:{},log:{}});
+let S={who:0,p:[fresh(),fresh()],sw:[1,0,0]};
+const me=()=>S.p[S.who],INTO=h=>h=='domain'?"your domain's mailbox":h=='outlook'?'your Outlook or Yahoo inbox':Q.home[1][h],NAME=h=>({undecided:'an inbox you check today',domain:'your own domain',outlook:'Outlook or Yahoo'})[h]||Q.home[1][h];
+
+/* drawn screens: [window title, rows, caption]; a row is type|text, * marks the thing to press */
+const win=(f,i)=>{const [t,rows,cap]=f;return `<figure><div class="win" aria-hidden="true"><header>${t}</header><div>${rows.map(r=>{const hit=r[0]=='*',[k,x]=(hit?r.slice(1):r).split('|');return `<p class="${k}${hit?' hit':''}">${x}</p>`}).join('')}</div></div><figcaption><b>${i+1}</b>${cap}</figcaption></figure>`};
+const F={
+forward:[['apps.mtu.edu',['h|Self-Service','*it|Alumni Email Address','it|Other options'],'Sign in on the real MTU site. Under Self-Service, choose Alumni Email Address.'],
+['apps.mtu.edu',['h|Alumni contact email','*f|you@newinbox.com','b|Save Email'],'Type the address you want mail sent to, then choose Save Email.'],
+['apps.mtu.edu',['g|Email address saved','h|Alumni contact email','f|you@newinbox.com'],'Look for the green banner, and read the address back for typos.']],
+transfer:[['MTU account: takeout.google.com/transfer',['h|Where to copy to','f|you@gmail.com','*b|Send code'],'In your MTU account, enter your personal Gmail address and ask for a code.'],
+['Personal Gmail inbox',['h|Verify your account','t|From Google','*b|Get confirmation code'],'Open the email in your personal Gmail and get the code.'],
+['MTU account: takeout.google.com/transfer',['h|Enter code','f|1a2b3c4d','*b|Verify'],'Go back to the MTU page, paste the code and verify it.'],
+['MTU account: takeout.google.com/transfer',['h|Choose what to copy','c y|Gmail','c y|Drive, if you still have it','*b|Start transfer'],'Leave Gmail on and start. Google emails you when it finishes.']],
+takeout:c=>[['takeout.google.com',['it|Deselect all','*c y|Mail','c y|Contacts','c y|Calendar'],'Signed in as MTU, deselect everything, then tick Mail, Contacts and Calendar.'],
+c?['takeout.google.com',['h|Destination','c|Send download link','*c y|Dropbox, OneDrive or Box'],"After Next step, pick your own cloud storage so the file doesn't have to fit on your phone."]:['takeout.google.com',['h|Destination','*c y|Send download link','c|Dropbox, OneDrive or Box'],'After Next step, choose a download link, or your own cloud storage.'],
+['takeout.google.com',['c y|Export once','f|.zip','f|50 GB','*b|Create export'],'Pick one export, .zip and the largest size, then create it.'],
+c?['Dropbox, OneDrive or Box',['h|Takeout','it|takeout-001.zip'],'Check that the file really arrived in your storage.']:['MTU inbox',['h|Your Google data is ready','*b|Download'],'Google emails your MTU inbox when the file is ready. Download it before January 4.']],
+fmdirect:[['Fastmail settings',['it|Migration','*it|Import'],'In Fastmail, open Settings, Migration, Import.'],['Fastmail import',['h|Import mail, calendars, contacts','*it|Gmail / Google Workspace'],'Choose Gmail / Google Workspace and sign in with your MTU account.'],['Fastmail import',['c y|Mail','c y|Contacts','c y|Calendars','*b|Do it'],'Pick what to bring over. Gmail labels become folders.']],
+fmfile:[['Fastmail settings',['it|Migration','*it|Import'],'Open Settings, Migration, Import.'],['Fastmail import',['*it|Upload mail, contacts, or calendars'],'Choose the upload option.'],['Fastmail import',['*b|Upload files','it|All mail.mbox'],'Unzip your export and pick the .mbox file inside the Mail folder.']],
+pdirect:[['Proton Mail settings',['*it|Import via Easy Switch'],'In Proton Mail, open Settings, then Import via Easy Switch.'],['Easy Switch',['it|Connect to Gmail','*it|More import options'],'Choose More import options, then Google.'],['Easy Switch',['c y|Emails','c y|Contacts','c y|Calendars','*b|Continue'],'Pick what to import and sign in with your MTU account.']],
+tbird:n=>[['Thunderbird',['h|Set up your account','f|'+(n=='proton'?'you@proton.me':'you@newinbox.com'),'*b|Continue'],n=='proton'?'Install Proton Mail Bridge, then add your Proton account to Thunderbird through it.':'Install Thunderbird and add your new email account.'],['Thunderbird add-ons',['f|ImportExportTools NG','*b|Add to Thunderbird'],'Add the free ImportExportTools NG add-on and restart.'],['Thunderbird',['it|New inbox','*it|Local Folders','t|ImportExportTools NG','t|Import mbox files'],'Right-click Local Folders and import the .mbox file from your export.'],['Thunderbird',['h|Local Folders','it|Imported mail','*it|New inbox / Old MTU mail'],'Make a folder in the new account and drag the messages in, a batch at a time.']],
+amail:[['Mail on your Mac',['h|File','*it|Import Mailboxes...'],'Add your new account to Mail first. Then choose File, Import Mailboxes.'],['Import',['c|Apple Mail','*c y|Files in mbox format','b|Continue'],'Choose files in mbox format, then pick the .mbox from your unzipped export.'],['Mail on your Mac',['h|On My Mac','it|Import','*it|New inbox / Old MTU mail'],'Drag the imported messages into a folder in your new account.']],
+dns:[['Your domain registrar',['h|DNS records','*it|MX: where mail is delivered','it|SPF: who may send','it|DKIM: a signature'],'Your mail host gives you the exact values. Paste them in at your registrar.'],['Your new inbox',['h|Test message','t|From: your other account','g|It arrived'],"Send a test from another account, then reply to it. Don't rely on the address until both work."]],
+gcontacts:[['contacts.google.com',['it|Contacts','*it|Import','it|contacts.vcf'],'In your personal account, choose Import and pick the contacts file from your export.']],
+test:[['Another email account',['f|To: you@mtu.edu','f|Subject: Test','*b|Send'],'Write to your old address from somewhere else.'],['Your new inbox',['h|Test','t|Sent to: you@mtu.edu','g|Forwarding works'],'It should arrive in the new inbox. Check spam if it doesn\'t.']]};
+
+/* the plan */
+const plan=s=>{const o=[],h=s.home,add=(w,id,t,tx,x={})=>o.push({w,id,t,tx,...x}),ph=s.dev=='phone',late=s.grad=='late';
+if(s.sign=='no')add(0,'unlock','Get back into your MTU account',"Try MTU's password page first. If that doesn't work, call and email IT today. They may be short-staffed over New Year's.",{link:['Open MTU password page','https://mylogin.mtu.edu'],copy:"Hi, I'm an alum locked out of my @mtu.edu account. I need to register a forwarding address and export my mail before accounts are retired on January 4. Can you help me get back in, or register forwarding for me?",small:'MTU IT: '+IT});
+add(0,'forward','Tell MTU where to forward your mail',({undecided:'Use any inbox you check today. You can pick a long-term home later.',domain:"Only enter an address on your domain if it already receives mail. If it isn't set up yet, use an inbox that works today."})[h]||`Enter your ${NAME(h)} address. Create the account first if you don't have one.`,{f:F.forward,link:['Open the forwarding form',FORM],small:"MTU says you can remove your address later but doesn't say whether you can swap it, so use one you expect to keep. Forwarding only starts on January 4, so no mail before then is normal."});
+if(s.old=='move'&&h=='gmail')add(0,'transfer','Copy old mail straight into Gmail',"Google copies it from one account to the other. It usually takes a few hours but can take up to a week, so start it today.",{f:F.transfer,link:['Open Google Transfer','https://takeout.google.com/transfer'],small:'Free Google accounts hold 15 GB in total. Compare that with the storage figure at the bottom of your MTU inbox.'});
+if(s.old!='skip')add(0,'export',h=='gmail'&&s.old=='move'?'Make a backup copy too':'Start a copy of everything',(h=='gmail'&&s.old=='move'?'If the transfer is still running when the account closes, this file is your safety net. It also has your contacts, which the transfer skips. ':'Google Takeout packs your mail, contacts and calendar into one download. ')+'Most exports are ready the same day, but some take a few days.',{f:F.takeout(ph),link:['Open Google Takeout','https://takeout.google.com'],small:ph?'Sending it to your own cloud storage means you never need the MTU inbox to fetch it.':'The link lasts about 7 days and allows 5 downloads. To keep your labels as separate folders, pick labels under Mail instead of all mail.'});
+else add(0,'look','Take one last look',"Once the account closes, you can't open it again. Run a couple of searches for anything you'd miss, and forward those messages to yourself.",{copy:'has:attachment (tax OR lease OR receipt OR transcript)',small:'Paste that into the search box in your MTU inbox.'});
+if(h=='domain')add(1,'dns','Give your domain a working mailbox','Choose a mail host and add its records at your registrar. Mail records can sit alongside a website already on the domain.',{f:F.dns,small:'Skip running mail from home. Messages sent from home connections often get blocked or marked as spam.'});
+if(s.old=='move'&&h=='fastmail')add(1,'fmdirect','Let Fastmail pull your mail in',"Fastmail can sign in to your MTU account and copy the mail itself, but only while the account is open. Google sometimes blocks this. If it does, use your export file later.",{f:F.fmdirect,link:["Fastmail's instructions",'https://www.fastmail.com/help/account/gmailimport.html']});
+if(s.old=='move'&&h=='proton')add(1,'pdirect','Try Proton\'s Easy Switch',"It's worth one try while your MTU account is open. Proton wrote it for personal Gmail accounts, so a school account may be refused.",{f:F.pdirect,link:["Proton's instructions",'https://proton.me/support/switch-from-gmail-to-proton']});
+add(1,'logins','Move your most important logins','Start with anything that uses “Sign in with Google”, then your password manager, bank and phone carrier.',{link:['Go to the login sweep','#logins']});
+if(s.old=='move'){
+if(h=='gmail')add(2,'gcontacts','Bring your contacts over','Google Transfer copies mail but not contacts. They are in your backup file.',{f:F.gcontacts});
+else if(h=='undecided')add(2,'choose','Choose a home, then import',"Your export file keeps, so there's no rush. Once you've picked a provider, change your answers above and this step becomes instructions for it.",{link:['Change my answers','#pick']});
+else if(h=='fastmail')add(2,'fmfile','Upload the file if Fastmail was blocked','Skip this if the direct import worked.',{f:F.fmfile});
+else if(ph)add(2,'borrow','Finish on a computer',`Loading the file into ${INTO(h)} needs a desktop mail app. Your export is safe in your cloud storage, so do this whenever you can borrow a computer.`,{small:'When you get one, change your answers above for the exact steps.'});
+else if(s.dev=='mac'&&h!='proton')add(2,'amail','Load the file with Apple Mail',`Mail on your Mac can read the export and copy it into ${INTO(h)}.`,{f:F.amail});
+else add(2,'tbird','Load the file with Thunderbird',h=='proton'?'Skip this if Easy Switch worked. This route needs Proton Mail Bridge, which comes with paid Proton plans.':`Thunderbird is a free mail app. It reads the export and copies it into ${INTO(h)}.`,{f:F.tbird(h),link:h=='proton'?["Proton's instructions",'https://proton.me/support/import-export-mbox-eml-using-proton-mail-bridge']:null});}
+if(s.old=='file')add(1,'two','Keep the file in two places',ph?'Leave one copy in your cloud storage. Add a second on a computer or drive when you can.':'Put one copy on your computer and one on an external drive or in cloud storage.',{small:"It's an .mbox file inside a .zip. Thunderbird or Apple Mail can open it whenever you need to look something up."});
+add(2,'test','Send yourself a test',late?'Do this once your account has closed.':'Do this on or after January 4.',{f:F.test});
+add(2,'tell','Tell people your new address','Forwarding only works one way. You can receive mail sent to mtu.edu, but you can no longer send from it.',{copy:"Hi! My mtu.edu address is going away. Please use this one from now on. Mail to the old address should still reach me, but I can't reply from it."});
+return o};
+
+const routes=s=>{const h=s.home,N=h=='undecided'?'Any inbox you check':h=='domain'?'Your own domain':NAME(h),nd=(i,t)=>`<div class="nd">${ic(i)}<span>${t}</span></div>`,ar=t=>`<div class="ar"><span>${t}</span></div>`;
+let r=`<div><h3>New mail</h3><div class="rt">${nd('ppl','People who write to you')}${ar('to you@mtu.edu')}${nd('mail','MTU forwarding')}${ar('from January 4')}${nd('inbox',N)}</div></div>`;
+if(s.old!='skip'){const a=nd('box','Your old MTU mail');let b;
+if(s.old=='file')b=ar('Google Takeout')+nd('file','An export file')+ar('two copies')+nd(s.dev=='phone'?'phone':'pc',s.dev=='phone'?'Your cloud storage':'Your computer and a backup');
+else if(h=='gmail')b=ar('Google Transfer')+nd('inbox','Gmail');
+else if(h=='undecided')b=ar('Google Takeout')+nd('file','An export file')+ar('when you decide')+nd('inbox','Your new home');
+else if(h=='fastmail')b=ar('direct import')+nd('inbox','Fastmail');
+else b=ar('Google Takeout')+nd('file','An export file')+ar(s.dev=='mac'&&h!='proton'?'Apple Mail':'Thunderbird')+nd('inbox',N);
+r+=`<div><h3>Old mail</h3><div class="rt">${a}${b}</div></div>`}
+return r};
+
+/* dates */
+const n=new Date(),day=new Date(n.getFullYear(),n.getMonth(),n.getDate()),D=(y,m,d)=>new Date(y,m-1,d),left=Math.round((D(2026,12,31)-day)/864e5),closed=day>=D(2027,1,4);
+$('when').textContent=left>1?`${left} days left to register forwarding, by MTU's date of December 31.`:left==1?'Tomorrow, December 31, is the last day MTU lists for registering forwarding.':left==0?'Today is the last day MTU lists for registering forwarding.':!closed?"MTU's sign-up date has passed, but accounts are open until January 4. Try the form now.":'Accounts were due to close on January 4, 2027. If you can still sign in, export your mail now.';
+const cur=left==0?0:left<0&&!closed?1:+day==+D(2027,1,4)?2:closed?3:-1;document.querySelectorAll('#dates li').forEach((l,i)=>l.classList.toggle('now',i==cur));
+
+/* scene */
+const SW=[['I registered forwarding','New mail lands in your new inbox. You can receive but not send as mtu.edu.','New mail stops reaching you.'],['I copied my old mail','Years of messages are safe with you.',"Old mail is locked inside an account you can't open."],['I moved my logins','You can sign in everywhere with your new address.','Sites that use “Sign in with Google” lock you out.']];
+const scene=()=>{$('sw').innerHTML=SW.map((w,i)=>`<button role="switch" aria-checked="${!!S.sw[i]}" data-s="${i}"><i></i><b>${w[0]}</b><span>${w[S.sw[i]?1:2]}</span></button>`).join('');document.querySelectorAll('.scene .t').forEach(g=>g.classList.toggle('on',!!S.sw[g.dataset.i]))};
+
+/* logins */
+const FIND=[['Accounts you confirmed','"verify your email" OR "confirm your email"'],['New accounts','subject:(welcome OR "account created")'],['Password resets','subject:("password reset" OR "reset your password")'],['Money','subject:(statement OR invoice OR "payment due")']];
+const LG=[['Could lock you out',['Sites using “Sign in with Google”','Password manager','Apple, Google or Microsoft account','Recovery address on other inboxes','Phone carrier']],['Money and ID',['Banks and cards','Retirement and investments','IRS, state and tax software','Payroll and HR','Insurance']],['Health and work',['Patient portals and pharmacy','Professional licenses','LinkedIn and job sites','Societies and publications','GitHub and developer tools']],['Home and everyday',['Utilities and internet','Schools and child care','Airlines and hotels','Domain names you own','Shopping and streaming']]];
+const LN=LG.flatMap(g=>g[1]);
+$('find').innerHTML=FIND.map(f=>`<button data-c="${f[1].replace(/"/g,'&quot;')}"><span>${f[0]}</span><code>${f[1]}</code><em>Copy</em></button>`).join('');
+const logs=()=>{const l=me().log;$('lg').innerHTML=LG.map(g=>`<div><h3>${g[0]}</h3>${g[1].map(x=>{const i=LN.indexOf(x);return `<label><input type="checkbox" id="lg${i}" data-l="${i}"${l[i]?' checked':''}><span>${x}</span></label>`}).join('')}</div>`).join('');lc()};
+const lc=()=>{const k=Object.values(me().log).filter(Boolean).length;$('lgc').textContent=k==LN.length?'All moved or not needed':`Tick what you've moved or don't have: ${k} of ${LN.length}`};
+
+/* draw */
+const save=()=>{try{localStorage.setItem('mtu-move-1',JSON.stringify(S))}catch(e){}};
+const same=(s,c)=>Object.entries({...base,dev:s.dev=='mac'?'mac':'pc',...c}).every(([k,v])=>k=='grad'||s[k]==v);
+const prog=()=>{const s=me(),p=plan(s),k=p.filter(x=>s.done[x.id]).length;$('fill').style.width=k/p.length*100+'%';$('count').textContent=k==p.length?'All done. Nice work.':`${k} of ${p.length} steps done`};
+const W=['Do these first','Before January 4','After January 4'];
+const navs=()=>document.querySelectorAll('.nav').forEach(v=>{const f=v.previousElementSibling;v.hidden=f.scrollWidth<=f.clientWidth+2});addEventListener('resize',()=>navs());
+const draw=()=>{const s=me();
+$('cards').innerHTML=CARDS.map(c=>`<button data-k="${c[0]}" aria-pressed="${c[0]=='nogmail'?s.sign=='yes'&&s.old=='move'&&['fastmail','proton','icloud','outlook'].includes(s.home):same(s,c[4])}">${ic(c[1])}<b>${c[2]}</b><small>${c[3]}</small></button>`).join('');
+$('ans').textContent=[s.sign=='no'?'Locked out':null,s.home=='undecided'?'Inbox not decided':'New inbox: '+Q.home[1][s.home],{move:'move old mail',file:'save old mail as a file',skip:'leave old mail'}[s.old],Q.dev[1][s.dev],s.grad=='late'?'graduated May 2026 or later':null].filter(Boolean).join(', ')+'.';
+$('q').innerHTML=Object.entries(Q).map(([k,[t,o]])=>`<fieldset><legend>${t}</legend><div class="chips">${Object.entries(o).map(([v,x])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}"${s[k]==v?' checked':''}><span>${x}</span></label>`).join('')}</div></fieldset>`).join('');
+document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==S.who));
+$('alerts').innerHTML=(s.grad=='late'?`<p class="alert"><b>Your dates are different.</b> MTU gives people who graduate in May 2026 or later 90 days from their degree or walk date. For December 2026 graduates that's around mid-March 2027. The steps are the same; count from your own date.</p>`:'')+(closed&&s.grad!='late'?`<p class="alert"><b>January 4 has passed.</b> Steps that need your MTU inbox only work if you can still sign in. If you can't, contact MTU IT at ${IT}.</p>`:'');
+$('routes').innerHTML=routes(s);
+let w=-1;$('steps').innerHTML=plan(s).sort((a,b)=>a.w-b.w).map(x=>{const f=x.f?.length;return (x.w!=w?(w=x.w,`<h3 class="grp">${s.grad=='late'&&w?['','Before your account closes','After it closes'][w]:W[w]}</h3>`):'')+
+`<article class="step${s.done[x.id]?' ok':''}" data-id="${x.id}"><button class="tick" aria-pressed="${!!s.done[x.id]}" aria-label="Done: ${x.t}"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="#fff" stroke-width="4"/></svg></button><h3>${x.t}</h3><div class="more${f?'':' solo'}" style="grid-column:2"><div class="tx"><p>${x.tx}</p>${x.copy?`<div class="copy"><span>${x.copy}</span><button class="btn alt" data-c="${x.copy.replace(/"/g,'&quot;')}">Copy</button></div>`:''}${x.link?`<a class="btn" href="${x.link[1]}">${x.link[0]}</a>`:''}${x.small?`<small>${x.small}</small>`:''}</div>${f?`<div class="fw"><div class="frames" tabindex="0" role="group" aria-label="Pictures for this step">${x.f.map(win).join('')}</div>${f>1?`<div class="nav"><button data-n="-1" aria-label="Previous picture">←</button><button data-n="1" aria-label="Next picture">→</button></div>`:''}</div>`:''}</div></article>`}).join('');
+prog();logs();navs();save()};
+
+const copy=async(b,t)=>{const el=b.querySelector('em')||b,was=el.textContent;try{await navigator.clipboard.writeText(t);el.textContent='Copied'}catch(e){el.textContent="Couldn't copy. Select the text instead"}setTimeout(()=>el.textContent=was,1800)};
+const slide=(f,d)=>{const w=f.firstElementChild.getBoundingClientRect().width+14;f.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.s){S.sw[d.s]=S.sw[d.s]?0:1;scene();save();$('sw').children[d.s].focus()}
+else if(d.k){const c=CARDS.find(x=>x[0]==d.k),s=me();Object.assign(s,base,{dev:s.dev=='mac'?'mac':'pc',grad:s.grad},c[4]);draw();$('tune').open=d.k=='nogmail'||d.k=='locked';$('cards').querySelector(`[data-k=${d.k}]`).focus({preventScroll:true})}
+else if(d.w){S.who=+d.w;draw()}
+else if(d.c)copy(b,d.c)
+else if(d.n)slide(b.closest('.fw').querySelector('.frames'),+d.n)
+else if(b.classList.contains('tick')){const a=b.closest('.step'),s=me(),v=!s.done[a.dataset.id];s.done[a.dataset.id]=v;a.classList.toggle('ok',v);b.setAttribute('aria-pressed',v);prog();navs();save()}
+else if(b.id=='cp')copy(b,'Leaving mtu.edu email\n\n'+plan(me()).sort((a,b)=>a.w-b.w).map(x=>`[${me().done[x.id]?'x':' '}] ${W[x.w]}: ${x.t}${x.link&&x.link[1][0]!='#'?' '+x.link[1]:''}`).join('\n'))});
+document.addEventListener('keydown',e=>{if(e.target.classList?.contains('frames')&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();slide(e.target,e.key=='ArrowRight'?1:-1)}});
+$('q').addEventListener('change',e=>{me()[e.target.name]=e.target.value;const id=e.target.id;draw();$(id).focus({preventScroll:true})});
+$('lg').addEventListener('change',e=>{me().log[e.target.dataset.l]=e.target.checked;lc();save()});
+
+const ok=x=>x&&Array.isArray(x.p)&&x.p.length==2;
+const start=d=>{let x=ok(d)?d:null;if(!x)try{x=JSON.parse(localStorage.getItem('mtu-move-1'))}catch(e){}
+if(ok(x)){S={who:x.who==1?1:0,sw:Array.isArray(x.sw)?x.sw:S.sw,p:x.p.map(q=>{const r=fresh();for(const k in Q)if(q?.[k] in Q[k][1])r[k]=q[k];r.done=q?.done||{};r.log=q?.log||{};return r})}}
+scene();draw()};
+start();
+}
+</script>
+</body>
+</html>
