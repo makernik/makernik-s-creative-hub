@@ -127,11 +127,7 @@ const ProjectDetail = () => {
               <figure className="mt-mk-6">
                 <img
                   src={project.image}
-                  alt={
-                    project.category === "physical"
-                      ? `Photograph of ${project.title}`
-                      : `Screenshot of ${project.title}`
-                  }
+                  alt={`Screenshot of ${project.title}`}
                   className="w-full border border-border"
                 />
               </figure>

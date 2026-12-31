@@ -16,7 +16,7 @@ const BuildsSection = () => {
       <div className="mx-auto max-w-6xl">
         <h2 className="type-h1 text-balance">Physical builds</h2>
         <p className="type-body-lg mt-mk-3 max-w-[65ch] text-muted-foreground">
-          Photographs of physical builds will sit in these mounts. The drawer is empty until the pictures are added.
+          Things I've made by hand.
         </p>
 
         <div className="mt-mk-6 grid grid-cols-1 items-start gap-mk-5 sm:grid-cols-2 lg:grid-cols-3">

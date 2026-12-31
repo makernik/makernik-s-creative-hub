@@ -62,13 +62,4 @@ External link: https://mappedtogether.com
 Image (URL or file path): /images/projects/mapped-together.jpg
 Status: live
 Notes (optional): Summary, details, and a GitHub source link if the code is public still to come. mappedtogether.com currently redirects to a placeholder until Nik adds the custom domain.
-
-Title: Wax seal spoon
-Slug: wax-seal-spoon
-One-sentence description: A hand-hammered copper spoon for melting sealing wax, with a riveted joint, a wooden handle and a wooden stand that holds it over a tea light.
-Category: physical
-Tags (3-6): Copper, Woodworking
-Image (URL or file path): /images/projects/wax-seal-spoon.jpg
-Status: live
-Notes (optional): Finished physical build. Summary and details still to come.
 ```
