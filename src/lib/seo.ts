@@ -93,8 +93,8 @@ export function projectMeta(project: Project): PageMeta {
   };
 }
 
-/** Pages that are not part of the React app but belong in the sitemap. Keep in step with lotrdle/index.html. */
-export const staticPages: { path: string }[] = [{ path: "/lotrdle/" }];
+/** Pages that are not part of the React app but belong in the sitemap. Keep in step with lotrdle/index.html and public/leaving-mtu-email/index.html. */
+export const staticPages: { path: string }[] = [{ path: "/lotrdle/" }, { path: "/leaving-mtu-email/" }];
 
 /** Metadata for a React Router pathname. Unknown paths and unknown project slugs are not-found (noindex). */
 export function getPageMeta(pathname: string): PageMeta {

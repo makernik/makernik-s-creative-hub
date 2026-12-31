@@ -20,7 +20,7 @@ import { createCardRenderer } from "./og-card";
  *  - dist/privacy/index.html and dist/coin-drop/privacy/index.html: the same treatment for the privacy
  *    policy pages, so a direct visit returns HTTP 200.
  *  - dist/og/<slug>.png: the project's 1200x630 link-preview card.
- *  - dist/sitemap.xml: /, every project page, the privacy pages, and /lotrdle/.
+ *  - dist/sitemap.xml: /, every project page, the privacy pages, /lotrdle/, and /leaving-mtu-email/.
  * Adding a project to projects.ts is all it takes to get the project page, preview image and sitemap entry.
  */
 export function seoPlugin(): Plugin {
