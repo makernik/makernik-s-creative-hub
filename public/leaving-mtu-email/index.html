@@ -61,7 +61,7 @@ svg{display:block}.ic{width:40px;height:40px;flex:none}
 .scene .r{transform-box:fill-box;transform-origin:center;transform:translateY(12px) rotate(-16deg);transition:transform .9s}.scene .on .r{transform:translateY(-10px)}
 .flake{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(20px)}}
 .sw{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.sw button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left;padding:14px;border:2px solid #7f9dff;border-radius:12px;background:#0000001f;color:#fff;min-height:44px}
+.sw button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left;padding:14px;border:2px solid #a9c0ff;border-radius:12px;background:#0000001f;color:#fff;min-height:44px}
 .sw button[aria-checked=true]{background:#fff;color:#101a3a;border-color:#fff}
 .sw i{width:52px;height:30px;border-radius:15px;background:#0b1f63;position:relative;transition:background .2s}
 .sw i::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
@@ -109,7 +109,7 @@ svg{display:block}.ic{width:40px;height:40px;flex:none}
 
 <style>
 .cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:22px 0 14px}
-.cards button{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--card);line-height:1.25}
+.cards button{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;padding:14px;border:2px solid light-dark(#6786e0,#3a4a94);border-radius:12px;background:var(--card);line-height:1.25}
 .cards button b{font-weight:800}.cards button small{font-size:14px;color:var(--soft);line-height:1.35}
 .cards .ic{width:52px;height:52px}
 .cards [aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
@@ -207,7 +207,7 @@ figcaption{font-size:15px;line-height:1.4}figcaption b{display:inline-grid;place
 <details><summary>The export isn't ready, or the link expired</summary><p>Exports can take from minutes to a few days. Links last about 7 days and allow 5 downloads. If yours is slow, start a second export with only Mail ticked. If it expired, make a new one while you can still sign in.</p></details>
 <details><summary>The transfer ran out of room</summary><p>Free Google accounts share 15 GB across Gmail, Drive and Photos. Clear space, buy more, or skip the transfer and keep the export file instead.</p></details>
 <details><summary>Thunderbird says ImportExportTools NG isn't compatible</summary><p>The add-on sometimes lags behind new Thunderbird versions. Without it: close Thunderbird, copy the export into the profile's Mail/Local Folders folder, remove “.mbox” from the file name, and reopen Thunderbird. Work on a copy of the file.</p></details>
-<details><summary>I missed December 31</summary><p>MTU's pages don't say late sign-ups are refused. Try the forwarding form anyway, then contact MTU IT at it-help@mtu.edu or 906-487-1111.</p></details>
+<details><summary>I missed December 31</summary><p>MTU's pages don't say late sign-ups are refused. Try the forwarding form anyway, then contact MTU IT at it-help@mtu.edu or <a href="tel:+19064871111">906-487-1111</a>.</p></details>
 </div></section>
 </main>
 <footer id="src" class="band"><div class="in"><h2 style="font-size:24px">Checked December 31, 2026 against</h2><ul>
@@ -223,14 +223,14 @@ figcaption{font-size:15px;line-height:1.4}figcaption b{display:inline-grid;place
 <li><a href="https://proton.me/support/import-export-mbox-eml-using-proton-mail-bridge">Proton: import an mbox file</a></li>
 <li><a href="https://computing.sas.upenn.edu/node/2942">Penn: Takeout files in Thunderbird</a></li>
 <li><a href="https://computing.sas.upenn.edu/node/2941">Penn: Takeout files in Apple Mail</a></li></ul>
-<p>Stuck on the MTU side? Contact MTU IT at <a href="mailto:it-help@mtu.edu">it-help@mtu.edu</a> or 906-487-1111. MTU's own pages win if they disagree with this one.</p>
+<p>Stuck on the MTU side? Contact MTU IT at <a href="mailto:it-help@mtu.edu">it-help@mtu.edu</a> or <a href="tel:+19064871111">906-487-1111</a>. MTU's own pages win if they disagree with this one.</p>
 <p style="margin-top:12px">Made by <a href="https://hello.makernik.com/">makernik</a>. Unofficial, and not affiliated with Michigan Tech.</p>
 </div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i),ic=n=>`<svg class="ic" aria-hidden="true"><use href="#${n}"/></svg>`;
-const FORM='https://apps.mtu.edu/selfservice/student/alumni-email',IT='it-help@mtu.edu or 906-487-1111';
+const FORM='https://apps.mtu.edu/selfservice/student/alumni-email',IT='it-help@mtu.edu or <a href="tel:+19064871111">906-487-1111</a>';
 
 /* questions and presets */
 const Q={sign:['Can you sign in to your MTU account?',{yes:'Yes',no:'No'}],
@@ -246,7 +246,7 @@ const CARDS=[['quick','clock','I have ten minutes','Save everything now, decide 
 ['phone','phone','I only have my phone','What you can finish without a computer',{dev:'phone'}],
 ['locked','lock',"I can't sign in",'Get back in first',{sign:'no'}]];
 const fresh=()=>({...base,done:{},log:{}});
-let S={who:0,p:[fresh(),fresh()],sw:[1,0,0]};
+let S={who:0,p:[fresh(),fresh()],sw:[0,0,0]};
 const me=()=>S.p[S.who],INTO=h=>h=='domain'?"your domain's mailbox":h=='outlook'?'your Outlook or Yahoo inbox':Q.home[1][h],NAME=h=>({undecided:'an inbox you check today',domain:'your own domain',outlook:'Outlook or Yahoo'})[h]||Q.home[1][h];
 
 /* drawn screens: [window title, rows, caption]; a row is type|text, * marks the thing to press */
@@ -260,9 +260,9 @@ transfer:[['MTU account: takeout.google.com/transfer',['h|Where to copy to','f|y
 ['MTU account: takeout.google.com/transfer',['h|Enter code','f|1a2b3c4d','*b|Verify'],'Go back to the MTU page, paste the code and verify it.'],
 ['MTU account: takeout.google.com/transfer',['h|Choose what to copy','c y|Gmail','c y|Drive, if you still have it','*b|Start transfer'],'Leave Gmail on and start. Google emails you when it finishes.']],
 takeout:c=>[['takeout.google.com',['it|Deselect all','*c y|Mail','c y|Contacts','c y|Calendar'],'Signed in as MTU, deselect everything, then tick Mail, Contacts and Calendar.'],
-c?['takeout.google.com',['h|Destination','c|Send download link','*c y|Dropbox, OneDrive or Box'],"After Next step, pick your own cloud storage so the file doesn't have to fit on your phone."]:['takeout.google.com',['h|Destination','*c y|Send download link','c|Dropbox, OneDrive or Box'],'After Next step, choose a download link, or your own cloud storage.'],
+c?['takeout.google.com',['h|Destination','c|Send download link','*c y|Dropbox or Box'],"After Next step, pick your own cloud storage so the file doesn't have to fit on your phone."]:['takeout.google.com',['h|Destination','*c y|Send download link','c|Dropbox or Box'],'After Next step, choose a download link, or your own cloud storage.'],
 ['takeout.google.com',['c y|Export once','f|.zip','f|50 GB','*b|Create export'],'Pick one export, .zip and the largest size, then create it.'],
-c?['Dropbox, OneDrive or Box',['h|Takeout','it|takeout-001.zip'],'Check that the file really arrived in your storage.']:['MTU inbox',['h|Your Google data is ready','*b|Download'],'Google emails your MTU inbox when the file is ready. Download it before January 4.']],
+c?['Dropbox or Box',['h|Takeout','it|takeout-001.zip'],'Check that the file really arrived in your storage.']:['MTU inbox',['h|Your Google data is ready','*b|Download'],'Google emails your MTU inbox when the file is ready. Download it before January 4.']],
 fmdirect:[['Fastmail settings',['it|Migration','*it|Import'],'In Fastmail, open Settings, Migration, Import.'],['Fastmail import',['h|Import mail, calendars, contacts','*it|Gmail / Google Workspace'],'Choose Gmail / Google Workspace and sign in with your MTU account.'],['Fastmail import',['c y|Mail','c y|Contacts','c y|Calendars','*b|Do it'],'Pick what to bring over. Gmail labels become folders.']],
 fmfile:[['Fastmail settings',['it|Migration','*it|Import'],'Open Settings, Migration, Import.'],['Fastmail import',['*it|Upload mail, contacts, or calendars'],'Choose the upload option.'],['Fastmail import',['*b|Upload files','it|All mail.mbox'],'Unzip your export and pick the .mbox file inside the Mail folder.']],
 pdirect:[['Proton Mail settings',['*it|Import via Easy Switch'],'In Proton Mail, open Settings, then Import via Easy Switch.'],['Easy Switch',['it|Connect to Gmail','*it|More import options'],'Choose More import options, then Google.'],['Easy Switch',['c y|Emails','c y|Contacts','c y|Calendars','*b|Continue'],'Pick what to import and sign in with your MTU account.']],
@@ -306,10 +306,11 @@ else b=ar('Google Takeout')+nd('file','An export file')+ar(s.dev=='mac'&&h!='pro
 r+=`<div><h3>Old mail</h3><div class="rt">${a}${b}</div></div>`}
 return r};
 
-/* dates */
-const n=new Date(),day=new Date(n.getFullYear(),n.getMonth(),n.getDate()),D=(y,m,d)=>new Date(y,m-1,d),left=Math.round((D(2026,12,31)-day)/864e5),closed=day>=D(2027,1,4);
-$('when').textContent=left>1?`${left} days left to register forwarding, by MTU's date of December 31.`:left==1?'Tomorrow, December 31, is the last day MTU lists for registering forwarding.':left==0?'Today is the last day MTU lists for registering forwarding.':!closed?"MTU's sign-up date has passed, but accounts are open until January 4. Try the form now.":'Accounts were due to close on January 4, 2027. If you can still sign in, export your mail now.';
-const cur=left==0?0:left<0&&!closed?1:+day==+D(2027,1,4)?2:closed?3:-1;document.querySelectorAll('#dates li').forEach((l,i)=>l.classList.toggle('now',i==cur));
+/* dates: Michigan calendar day, not the visitor's local day */
+const n=new Date(),detroit=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit'}).format(n).split('-'),day=new Date(+detroit[0],+detroit[1]-1,+detroit[2]),D=(y,m,d)=>new Date(y,m-1,d),left=Math.round((D(2026,12,31)-day)/864e5),closed=day>=D(2027,1,4),retiring=+day==+D(2027,1,4),passed=day>=D(2027,1,5);
+const LEAD0=document.querySelector('.lead').textContent;
+const stamp=()=>{const late=me().grad=='late';document.querySelector('.lead').textContent=late?'Alumni accounts close 90 days after graduation. Your new mail, your old mail and your logins each move separately. Flip the switches to see what happens after your account closes.':LEAD0;$('when').textContent=late?'Accounts close 90 days after graduation. MTU gives people who graduate in May 2026 or later 90 days from their degree or walk date.':left>1?`${left} days left to register forwarding, by MTU's date of December 31.`:left==1?'Tomorrow, December 31, is the last day MTU lists for registering forwarding.':left==0?'Today is the last day MTU lists for registering forwarding.':retiring?'Accounts are being retired today, January 4. If you can still sign in, finish now.':!closed?"MTU's sign-up date has passed, but accounts are open until January 4. Try the form now.":'Accounts were due to close on January 4, 2027. If you can still sign in, export your mail now.'};
+const cur=left==0?0:left<0&&!closed?1:retiring?2:closed?3:-1;document.querySelectorAll('#dates li').forEach((l,i)=>l.classList.toggle('now',i==cur));
 
 /* scene */
 const SW=[['I registered forwarding','New mail lands in your new inbox. You can receive but not send as mtu.edu.','New mail stops reaching you.'],['I copied my old mail','Years of messages are safe with you.',"Old mail is locked inside an account you can't open."],['I moved my logins','You can sign in everywhere with your new address.','Sites that use “Sign in with Google” lock you out.']];
@@ -329,12 +330,12 @@ const same=(s,c)=>Object.entries({...base,dev:s.dev=='mac'?'mac':'pc',...c}).eve
 const prog=()=>{const s=me(),p=plan(s),k=p.filter(x=>s.done[x.id]).length;$('fill').style.width=k/p.length*100+'%';$('count').textContent=k==p.length?'All done. Nice work.':`${k} of ${p.length} steps done`};
 const W=['Do these first','Before January 4','After January 4'];
 const navs=()=>document.querySelectorAll('.nav').forEach(v=>{const f=v.previousElementSibling;v.hidden=f.scrollWidth<=f.clientWidth+2});addEventListener('resize',()=>navs());
-const draw=()=>{const s=me();
+const draw=()=>{const s=me();stamp();
 $('cards').innerHTML=CARDS.map(c=>`<button data-k="${c[0]}" aria-pressed="${c[0]=='nogmail'?s.sign=='yes'&&s.old=='move'&&['fastmail','proton','icloud','outlook'].includes(s.home):same(s,c[4])}">${ic(c[1])}<b>${c[2]}</b><small>${c[3]}</small></button>`).join('');
 $('ans').textContent=[s.sign=='no'?'Locked out':null,s.home=='undecided'?'Inbox not decided':'New inbox: '+Q.home[1][s.home],{move:'move old mail',file:'save old mail as a file',skip:'leave old mail'}[s.old],Q.dev[1][s.dev],s.grad=='late'?'graduated May 2026 or later':null].filter(Boolean).join(', ')+'.';
 $('q').innerHTML=Object.entries(Q).map(([k,[t,o]])=>`<fieldset><legend>${t}</legend><div class="chips">${Object.entries(o).map(([v,x])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}"${s[k]==v?' checked':''}><span>${x}</span></label>`).join('')}</div></fieldset>`).join('');
 document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==S.who));
-$('alerts').innerHTML=(s.grad=='late'?`<p class="alert"><b>Your dates are different.</b> MTU gives people who graduate in May 2026 or later 90 days from their degree or walk date. For December 2026 graduates that's around mid-March 2027. The steps are the same; count from your own date.</p>`:'')+(closed&&s.grad!='late'?`<p class="alert"><b>January 4 has passed.</b> Steps that need your MTU inbox only work if you can still sign in. If you can't, contact MTU IT at ${IT}.</p>`:'');
+$('alerts').innerHTML=(s.grad=='late'?`<p class="alert"><b>Your dates are different.</b> MTU gives people who graduate in May 2026 or later 90 days from their degree or walk date. For December 2026 graduates that's around mid-March 2027. The steps are the same; count from your own date.</p>`:'')+(retiring&&s.grad!='late'?`<p class="alert"><b>Accounts are being retired today, January 4.</b> If you can still sign in, finish now.</p>`:passed&&s.grad!='late'?`<p class="alert"><b>January 4 has passed.</b> Steps that need your MTU inbox only work if you can still sign in. If you can't, contact MTU IT at ${IT}.</p>`:'');
 $('routes').innerHTML=routes(s);
 let w=-1;$('steps').innerHTML=plan(s).sort((a,b)=>a.w-b.w).map(x=>{const f=x.f?.length;return (x.w!=w?(w=x.w,`<h3 class="grp">${s.grad=='late'&&w?['','Before your account closes','After it closes'][w]:W[w]}</h3>`):'')+
 `<article class="step${s.done[x.id]?' ok':''}" data-id="${x.id}"><button class="tick" aria-pressed="${!!s.done[x.id]}" aria-label="Done: ${x.t}"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="#fff" stroke-width="4"/></svg></button><h3>${x.t}</h3><div class="more${f?'':' solo'}" style="grid-column:2"><div class="tx"><p>${x.tx}</p>${x.copy?`<div class="copy"><span>${x.copy}</span><button class="btn alt" data-c="${x.copy.replace(/"/g,'&quot;')}">Copy</button></div>`:''}${x.link?`<a class="btn" href="${x.link[1]}">${x.link[0]}</a>`:''}${x.small?`<small>${x.small}</small>`:''}</div>${f?`<div class="fw"><div class="frames" tabindex="0" role="group" aria-label="Pictures for this step">${x.f.map(win).join('')}</div>${f>1?`<div class="nav"><button data-n="-1" aria-label="Previous picture">←</button><button data-n="1" aria-label="Next picture">→</button></div>`:''}</div>`:''}</div></article>`}).join('');
