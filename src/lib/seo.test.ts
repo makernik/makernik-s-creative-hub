@@ -79,7 +79,7 @@ describe("getPageMeta", () => {
 });
 
 describe("buildSitemap", () => {
-  it("lists the home page, every project, the privacy pages and /lotrdle/ with absolute URLs", () => {
+  it("lists the home page, every project, the privacy pages, /lotrdle/ and /leaving-mtu-email/ with absolute URLs", () => {
     const xml = buildSitemap();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     expect(locs).toEqual([
@@ -88,6 +88,7 @@ describe("buildSitemap", () => {
       "https://hello.makernik.com/privacy/",
       "https://hello.makernik.com/coin-drop/privacy/",
       "https://hello.makernik.com/lotrdle/",
+      "https://hello.makernik.com/leaving-mtu-email/",
     ]);
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
   });
@@ -157,6 +158,19 @@ describe("static pages stay in step with src/lib/seo.ts", () => {
     const html = read("lotrdle/index.html");
     expect(attr(html, /<link rel="canonical" href="([^"]+)"/)).toBe(`${SITE_URL}/lotrdle/`);
     expect(attr(html, /property="og:url" content="([^"]+)"/)).toBe(`${SITE_URL}/lotrdle/`);
+  });
+
+  it("leaving-mtu-email/index.html is indexable and carries the preview tags the sitemap lists", () => {
+    const html = read("public/leaving-mtu-email/index.html");
+    expect(html).not.toContain("noindex");
+    expect(attr(html, /<link rel="canonical" href="([^"]+)"/)).toBe(`${SITE_URL}/leaving-mtu-email/`);
+    expect(attr(html, /property="og:url" content="([^"]+)"/)).toBe(`${SITE_URL}/leaving-mtu-email/`);
+    expect(attr(html, /property="og:image" content="([^"]+)"/)).toBe(
+      `${SITE_URL}/leaving-mtu-email/og-1200x630.png`,
+    );
+    expect(attr(html, /name="twitter:image" content="([^"]+)"/)).toBe(
+      `${SITE_URL}/leaving-mtu-email/og-1200x630.png`,
+    );
   });
 
   it("public/404.html is noindex and robots.txt points to the sitemap", () => {
