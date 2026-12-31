@@ -15,31 +15,30 @@ export interface PhysicalBuild {
 }
 
 /**
- * Physical builds. There are no photographs in the repo yet.
- * Replace a mount by setting `image` to a file in `public/images/builds/`
+ * Physical builds. Replace a mount by setting `image` to a file in `public/images/builds/`
  * and writing a real `caption` and `alt`. Add or delete rows as needed.
  * Do not leave stock or sample photos in place of Nik's work.
  */
 export const physicalBuilds: PhysicalBuild[] = [
   {
-    id: "mount-1",
-    caption: "Caption pending",
-    image: null,
-    alt: "",
+    id: "wax-seal-spoon-stand",
+    caption: "Wax seal spoon: hand-hammered copper, with a wooden stand that holds it over a tea light.",
+    image: "/images/builds/wax-seal-spoon-stand.jpg",
+    alt: "Hand-hammered copper wax seal spoon resting on a wooden stand, with the bowl held over a small tea light holder.",
+    aspect: "wide",
+  },
+  {
+    id: "wax-seal-spoon-bowl",
+    caption: "The hammered copper bowl.",
+    image: "/images/builds/wax-seal-spoon-bowl.jpg",
+    alt: "Close-up of the hammered copper bowl of the wax seal spoon, held by the wooden handle.",
     aspect: "tall",
   },
   {
-    id: "mount-2",
-    caption: "Caption pending",
-    image: null,
-    alt: "",
+    id: "wax-seal-spoon-rivet",
+    caption: "The riveted joint to the wooden handle.",
+    image: "/images/builds/wax-seal-spoon-rivet.jpg",
+    alt: "Close-up of the riveted copper joint connecting the wax seal spoon bowl to the wooden handle.",
     aspect: "square",
-  },
-  {
-    id: "mount-3",
-    caption: "Caption pending",
-    image: null,
-    alt: "",
-    aspect: "wide",
   },
 ];

@@ -52,4 +52,14 @@ Image (URL or file path): /placeholder.svg
 Status: live
 Longer line (Sheet): Paste a dropdown, or describe the field, and the agent returns two or three options, a MECE checklist, a plain-language usability check, and a decision note you can paste into a requirements document.
 Notes (optional): Longer line taken from the repo README. Version 1.0.0, Apache 2.0. Installs on Claude.ai, Claude Code and Cursor. Sibling skill mece-context ships in the same repo as beta and is not listed separately. Details and a screenshot (for example a worked reply from evals/outputs/servicenow-category.md) still to come.
+
+Title: Mapped Together
+Slug: mapped-together
+One-sentence description: Custom illustrated maps of the places you've been together, made for photo books and prints.
+Category: digital
+Tags (3-6): Custom Maps
+External link: https://mappedtogether.com
+Image (URL or file path): /images/projects/mapped-together.jpg
+Status: live
+Notes (optional): Summary, details, and a GitHub source link if the code is public still to come. mappedtogether.com currently redirects to a placeholder until Nik adds the custom domain.
 ```

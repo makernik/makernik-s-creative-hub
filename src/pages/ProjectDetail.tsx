@@ -59,9 +59,14 @@ const ProjectDetail = () => {
                   <dt className="sr-only">Links</dt>
                   {project.link && (
                     <dd>
-                      <a href={project.link} className="link-copper focus-ring type-ui">
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-copper focus-ring type-ui"
+                      >
                         {hostName(project.link)}
-                        <span className="sr-only"> (live {project.title})</span>
+                        <span className="sr-only"> (live {project.title}, opens in a new tab)</span>
                       </a>
                     </dd>
                   )}

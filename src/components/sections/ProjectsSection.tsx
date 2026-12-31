@@ -20,8 +20,14 @@ const ProjectsSection = () => {
                 </p>
                 <h3 className="type-h2">
                   {project.link ? (
-                    <a href={project.link} className="tap-target link-ink focus-ring">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tap-target link-ink focus-ring"
+                    >
                       {project.title}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   ) : (
                     project.title
