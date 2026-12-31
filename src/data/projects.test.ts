@@ -30,7 +30,8 @@ describe("projects data", () => {
       expect(todo.includes("summary")).toBe(!project.summary);
       expect(todo.includes("details")).toBe(!project.details?.length);
       expect(todo.includes("screenshot")).toBe(!hasRealImage(project));
-      expect(todo.includes("source")).toBe(!project.github);
+      // Physical builds have no public source repo to list.
+      expect(todo.includes("source")).toBe(project.category !== "physical" && !project.github);
     }
   });
 

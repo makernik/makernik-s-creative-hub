@@ -67,6 +67,30 @@ export const projects: Project[] = [
     // TODO(nik): summary, details (longer write-up), a real screenshot for `image`, and a `github` source link.
     todo: ["summary", "details", "screenshot", "source"],
   },
+  {
+    slug: "mapped-together",
+    title: "Mapped Together",
+    description: "Custom illustrated maps of the places you've been together, made for photo books and prints.",
+    image: "/images/projects/mapped-together.jpg",
+    category: "digital",
+    tags: ["Custom Maps"],
+    link: "https://mappedtogether.com",
+    status: "live",
+    // TODO(nik): summary (one line for the Sheet row), details (longer write-up), and a `github` source link if the code is public.
+    todo: ["summary", "details", "source"],
+  },
+  {
+    slug: "wax-seal-spoon",
+    title: "Wax seal spoon",
+    description:
+      "A hand-hammered copper spoon for melting sealing wax, with a riveted joint, a wooden handle and a wooden stand that holds it over a tea light.",
+    image: "/images/projects/wax-seal-spoon.jpg",
+    category: "physical",
+    tags: ["Copper", "Woodworking"],
+    status: "live",
+    // TODO(nik): summary (one line for the Sheet row) and details (longer write-up).
+    todo: ["summary", "details"],
+  },
 ];
 
 export const featuredProject = projects.find((project) => project.featured) ?? projects[0];

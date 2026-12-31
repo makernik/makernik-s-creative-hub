@@ -29,8 +29,9 @@ const HeroSection = () => {
           </h1>
           <p className="type-body-lg mt-mk-4 text-foreground">{project.description}</p>
           {project.link && (
-            <a href={project.link} className={`${primaryClass} mt-mk-4`}>
+            <a href={project.link} target="_blank" rel="noopener noreferrer" className={`${primaryClass} mt-mk-4`}>
               Make a maze
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
         </div>
@@ -55,8 +56,14 @@ const HeroSection = () => {
           </div>
           <div className="flex flex-wrap items-center gap-x-mk-3 gap-y-mk-2 border-t border-border pt-mk-2 md:border-t-0 md:pt-0">
             {project.link && (
-              <a href={project.link} className="tap-target link-copper focus-ring type-ui">
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tap-target link-copper focus-ring type-ui"
+              >
                 {hostName(project.link)}
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}
             {project.github && (
