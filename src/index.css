@@ -260,6 +260,15 @@
     scroll-margin-top: calc(var(--makernik-space-7) + var(--makernik-space-5));
   }
 
+  /* Home page only: copper links over the jaali lattice keep a solid ivory backing in every state. */
+  .home-jaali .link-copper,
+  .home-jaali .link-copper:hover,
+  .home-jaali .link-copper:active,
+  .home-jaali .link-copper:focus,
+  .home-jaali .link-copper:focus-visible {
+    background-color: var(--makernik-surface-bg);
+  }
+
   /* Graph paper on the maze field. MazeField sets --maze-paper-cell/x/y so the paper squares match the
      maze's cell lattice in size and position; until then (or without JS) it falls back to the 24px
      spacing token at the top-left. --maze-paper-line is the paper's 1px rule (no token for rule widths). */
