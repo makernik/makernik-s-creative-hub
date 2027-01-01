@@ -7,6 +7,7 @@ import BuildsSection from "@/components/sections/BuildsSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/layout/Footer";
+import JaaliBackground from "@/components/features/JaaliBackground";
 
 const Index = () => {
   useEffect(() => {
@@ -28,7 +29,8 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="home-jaali isolate min-h-screen bg-background">
+      <JaaliBackground />
       <a href="#main" className="skip-link">
         Skip to content
       </a>

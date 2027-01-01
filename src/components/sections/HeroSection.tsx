@@ -22,7 +22,7 @@ const HeroSection = () => {
 
   return (
     <section aria-labelledby="maze-title" className="flex min-h-[calc(100svh-4rem)] flex-col md:min-h-[calc(100svh-5rem)]">
-      <div className="maze-field relative flex min-h-[24rem] flex-1 flex-col border-y border-border">
+      <div data-jaali-fade="" className="maze-field relative flex min-h-[24rem] flex-1 flex-col border-y border-border">
         <div className="relative z-10 m-mk-3 max-w-md border border-border bg-makernik-surface-raised p-mk-4 md:absolute md:left-mk-5 md:top-mk-5 md:m-0 md:max-w-sm">
           <h1 id="maze-title" className="type-display text-balance">
             {project.title}
@@ -40,7 +40,7 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="border-b border-border bg-secondary">
+      <div className="border-b border-border">
         <div className="mx-auto grid max-w-6xl gap-mk-3 px-mk-3 py-mk-3 md:grid-cols-[repeat(4,minmax(0,1fr))_auto] md:items-end md:px-mk-5">
           <div className="border-t border-border pt-mk-2 md:border-t-0 md:pt-0">
             <p className="type-label text-foreground">Kind</p>

@@ -134,7 +134,7 @@ components:
 
 makernik is one cream sheet drawn in charcoal, with copper as the only spot of color. The homepage is a paper map whose terrain is a maze. Graph paper sits only on the maze field, a square title plate of the same cream rests on that field, and a dense legend runs along its bottom edge. Below the fold the same sheet continues as ruled rows, a bin label, and empty photo mounts.
 
-The sheet stays quiet. Titles are large, semibold, and tightly tracked. Reading text is Inter and holds to 65 characters. Regions meet at a hairline, and nothing lifts off the page. The maze is drawn in canvas once, then it rests. A missing photograph stays an empty mount labeled Photo needed.
+The sheet stays quiet. Titles are large, semibold, and tightly tracked. Reading text is Inter and holds to 65 characters. Regions meet at a hairline, and nothing lifts off the page (see the home page jaali exception under Elevation & Depth). The maze is drawn in canvas once, then it rests. A missing photograph stays an empty mount labeled Photo needed.
 
 **Key Characteristics:**
 
@@ -207,6 +207,8 @@ Later sections share the column and stack with 5rem of vertical padding, 7rem fr
 The sheet is flat. Field Cream and Legend Stone are the only tonal steps, and charcoal hairlines do the separating. The header's bottom edge is charcoal at 10% opacity. Section breaks, the title plate, and row rules are 15%. Legend dividers on small screens are 20%. Bin labels, the stroked button, and some underlines are 25%. The empty mount's dashed edge is 30%. This sheet does not use the shadow variables declared beside the color tokens.
 
 **The Flat Sheet Rule.** Depth is a hairline or one tonal step, Field Cream or Legend Stone. Surfaces do not cast shadows.
+
+> **Exception: home page jaali background.** Only on the home page, the decorative jaali background may lift its lattice marks briefly near the pointer or a touch, using navy and copper lines on ivory. It defaults to the Star Rosette at intensity 0.35 and is static when reduced motion is preferred. It casts no shadows. All other pages, surfaces, cards, buttons and controls remain flat and cast no shadows.
 
 ## Shapes
 
